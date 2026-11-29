@@ -1,0 +1,4 @@
+const API_BASE=window.LEON_API||'https://leon-api.zxczghf1452hcz.workers.dev';
+async function api(path,data,method){const token=sessionStorage.getItem('LEON_TOKEN');const opt={method:method||(data?'POST':'GET'),headers:{}};if(token)opt.headers.Authorization='Bearer '+token;if(data instanceof FormData){opt.body=data}else if(data){opt.headers['Content-Type']='application/json';opt.body=JSON.stringify(data)}const r=await fetch(API_BASE+path,opt);let j={};try{j=await r.json()}catch{}if(!r.ok)throw Error(j.error||'ارتباط با سرور ناموفق بود.');if(j.token)sessionStorage.setItem('LEON_TOKEN',j.token);return j}
+function show(t){const e=document.querySelector('#msg');if(e)e.textContent=t}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function avatarSrc(a){return a||'Leon.png'}
