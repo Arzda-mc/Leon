@@ -1451,9 +1451,14 @@ body::before{filter:blur(34px)!important;}
   from{filter:hue-rotate(-8deg);transform:scale(1)}
   to{filter:hue-rotate(12deg);transform:scale(1.035)}
 }
-.victor{border-color:rgba(69,246,255,.42)!important}
-.victor .member-avatar{border-color:#55eaff!important;box-shadow:0 0 22px rgba(69,246,255,.36),0 0 42px rgba(56,189,248,.18)!important}
-.victor .rank{background:linear-gradient(110deg,#075985,#0891b2,#38bdf8)!important;color:#fff!important}
+/* رنگ پروفایل‌ها از تصویر آپلودشده استخراج می‌شود */
+.member.adaptive-profile{--profile-accent:139,92,246;--profile-hex:#8b5cf6;border-color:rgba(var(--profile-accent),.65)!important;background:radial-gradient(ellipse at 50% 0%,rgba(var(--profile-accent),.24),transparent 58%),linear-gradient(145deg,rgba(24,12,54,.98),rgba(7,12,34,.98) 60%,rgba(var(--profile-accent),.10))!important;box-shadow:0 0 28px rgba(var(--profile-accent),.20),inset 0 0 34px rgba(var(--profile-accent),.10)!important}
+.member.adaptive-profile::before{background:var(--profile-hex)!important}
+.member.adaptive-profile .member-avatar{border-color:var(--profile-hex)!important;box-shadow:0 0 0 5px rgba(var(--profile-accent),.13),0 0 28px rgba(var(--profile-accent),.65),0 0 46px rgba(var(--profile-accent),.25)!important}
+.member.adaptive-profile .rank{background:linear-gradient(110deg,rgba(var(--profile-accent),.55),var(--profile-hex))!important;border:1px solid rgba(var(--profile-accent),.55)!important;color:#fff!important;box-shadow:0 0 20px rgba(var(--profile-accent),.3)!important}
+.member.adaptive-profile h2{ text-shadow:0 0 12px rgba(var(--profile-accent),.7)!important }
+.member.adaptive-profile span{color:var(--profile-hex)!important}
+.arzda.adaptive-profile{--profile-accent:139,92,246;--profile-hex:#8b5cf6}
 
 /* ===== MOBILE REWORK ===== */
 nav{
@@ -1609,7 +1614,7 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
     </h2>
 
     <p>
-        بزرگ‌ترین کلن رویال لند؛ مجموعه‌ای خلاق، دوستانه و حرفه‌ای که در تیر ۱۴۰۵ توسط امیرعلی افتتاح شد.
+        LEON؛ جامعه‌ای پویا برای آشنایی، بازی و فعالیت در دنیای سرورهای Minecraft Bedrock که در تیر ۱۴۰۵ توسط امیرعلی افتتاح شد.
     </p>
 
     <div class="buttons">
@@ -1638,7 +1643,7 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
 
     <div class="glass about">
 
-        بزرگ‌ترین کلن رویال لند 💜<br><br>کلن لئون در تیر ۱۴۰۵ توسط امیرعلی تأسیس شد.
+        LEON؛ همراه بازیکنان و علاقه‌مندان تمام سرورهای Minecraft Bedrock 💜<br><br>کلن لئون در تیر ۱۴۰۵ توسط امیرعلی تأسیس شد.
 
         <br>
 
@@ -1744,7 +1749,7 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
 
         <!-- Arzda -->
 
-        <div class="member arzda">
+        <div class="member arzda adaptive-profile">
 
             <div class="purple-dots">
 
@@ -1800,17 +1805,18 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
 
         </div>
 
-        <!-- Victor -->
-        <div class="member victor">
-            <div class="rank">🎬 مدیا و تولیدکننده محتوا</div>
-            <img class="member-avatar" src="victor.png" alt="Victor" width="135" height="135" loading="lazy">
-            <h2>🎥 Victor</h2>
-            <span>عضو قدیمی کلن LEON</span>
+        <!-- Mobina -->
+        <div class="member mobina adaptive-profile">
+            <div class="rank">✨ عضو خلاق و فعال LEON</div>
+            <img class="member-avatar" data-profile-image="mobina" src="Mobina.png" alt="Mobina" width="135" height="135" loading="lazy">
+            <h2>🌷 Mobina</h2>
+            <span>عضو خانواده LEON</span>
             <p>
-                یکی از بهترین مدیاهای Apex Mine و از تولیدکنندگان برجسته محتوای Minecraft Bedrock.
+                موبینا از اعضای خلاق و خوش‌ذوق خانواده LEON است که با نگاه تازه، انرژی مثبت و علاقه‌اش به دنیای Minecraft Bedrock شناخته می‌شود.
                 <br><br>
-                ویکتور با تجربه بالا در ادیت و ساخت تامنیل، از مهره‌های اصلی پیشرفت کامیونیتی مدیای LEON است
-                و یکی از قدیمی‌ترین اعضای کلن LEON به شمار می‌رود.
+                او به همکاری گروهی، ایده‌پردازی و ساختن تجربه‌ای دوستانه برای اعضا اهمیت می‌دهد و تلاش می‌کند در فعالیت‌های کامیونیتی سهمی مؤثر داشته باشد.
+                <br><br>
+                حضور موبینا نمادی از تنوع، همراهی و روحیه‌ی پیشرفت در مسیر LEON است.
             </p>
         </div>
     
@@ -2647,6 +2653,55 @@ init();setMode("paint");
       navigator.serviceWorker.register('./sw.js').catch(err => console.warn('LEON offline setup:',err));
     }, {once:true});
   }
+})();
+</script>
+
+
+<script>
+/* بارگذاری خودکار عکس موبینا از ریشه مخزن GitHub و هماهنگ‌سازی تم موبینا و Arzda با رنگ عکس */
+(function(){
+  const repoApi='https://api.github.com/repos/Arzda-mc/Leon/contents?ref=main';
+  const norm=s=>(s||'').toLocaleLowerCase().replace(/[._\-\s]/g,'');
+  function applyImageTheme(img){
+    if(!img || !img.complete || !img.naturalWidth) return;
+    try{
+      const c=document.createElement('canvas'); c.width=48; c.height=48;
+      const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,48,48);
+      const d=x.getImageData(0,0,48,48).data; let r=0,g=0,b=0,n=0;
+      for(let i=0;i<d.length;i+=4){
+        if(d[i+3]<100) continue;
+        const mx=Math.max(d[i],d[i+1],d[i+2]), mn=Math.min(d[i],d[i+1],d[i+2]);
+        if(mx-mn<18 || mx<35) continue;
+        r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++;
+      }
+      if(!n) return;
+      r=Math.round(r/n); g=Math.round(g/n); b=Math.round(b/n);
+      const hex='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+      const card=img.closest('.member'); if(!card) return;
+      card.style.setProperty('--profile-accent',`${r},${g},${b}`);
+      card.style.setProperty('--profile-hex',hex);
+    }catch(e){ console.info('رنگ تصویر پروفایل قابل خواندن نبود:',e); }
+  }
+  document.querySelectorAll('.member.adaptive-profile .member-avatar').forEach(img=>{
+    img.addEventListener('load',()=>applyImageTheme(img));
+    if(img.complete) applyImageTheme(img);
+  });
+  async function findMobinaImage(){
+    const img=document.querySelector('[data-profile-image="mobina"]'); if(!img) return;
+    try{
+      const res=await fetch(repoApi,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+      if(!res.ok) throw new Error('GitHub API '+res.status);
+      const files=await res.json();
+      const found=files.find(f=>f.type==='file' && /^mobina\.(png|jpe?g|webp|gif)$/i.test(f.name) || f.type==='file' && /^موبینا\.(png|jpe?g|webp|gif)$/i.test(f.name));
+      if(found && found.download_url) img.src=found.download_url;
+      else { img.src='Mobina.png'; }
+    }catch(e){
+      /* در صورت محدودیت API، مسیر استاندارد مخزن حفظ می‌شود. */
+      img.src='Mobina.png';
+      console.info('فایل تصویر Mobina هنوز در ریشه مخزن پیدا نشد.');
+    }
+  }
+  findMobinaImage();
 })();
 </script>
 
