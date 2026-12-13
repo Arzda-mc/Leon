@@ -1985,11 +1985,8 @@ nav, .glass, .member, .gallery-card, .leon-editor, .skin3d-stage {
 
 
 <style id="leon-underwater-bubbles-v2">
-/* حذف حلقه‌ها و هاله‌های بزرگ تزئینی پشت نوشته‌ها */
+/* حذف فقط حلقه‌های بزرگ پس‌زمینه؛ افکت‌های کارت‌های پروفایل حفظ می‌شوند */
 .hero::before,
-.arzda::before,
-.arzda::after,
-.member::before,
 body::after {
   content: none !important;
   display: none !important;
@@ -2055,6 +2052,55 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) {
   #leon-bubble-layer { display: none !important; }
+}
+
+/* بازیابی رنگ و افکت اختصاصی پروفایل‌ها بر اساس رنگ تصویر هر کاربر */
+.member.adaptive-profile{
+  border-color:rgba(var(--profile-accent),.65)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(var(--profile-accent),.24),transparent 58%),
+    linear-gradient(145deg,rgba(24,12,54,.98),rgba(7,12,34,.98) 60%,rgba(var(--profile-accent),.10))!important;
+  box-shadow:0 0 22px rgba(var(--profile-accent),.18),inset 0 0 24px rgba(var(--profile-accent),.08)!important;
+}
+.member.adaptive-profile::before{
+  content:""!important;
+  display:block!important;
+  background:var(--profile-hex)!important;
+  opacity:.12!important;
+}
+.member.adaptive-profile .member-avatar{
+  border-color:var(--profile-hex)!important;
+  box-shadow:0 0 0 4px rgba(var(--profile-accent),.13),0 0 22px rgba(var(--profile-accent),.48)!important;
+}
+.member.adaptive-profile .rank{
+  color:#fff!important;
+  background:linear-gradient(110deg,rgba(var(--profile-accent),.55),var(--profile-hex))!important;
+  border:1px solid rgba(var(--profile-accent),.55)!important;
+  box-shadow:0 0 14px rgba(var(--profile-accent),.24)!important;
+}
+.member.adaptive-profile h2{color:#fff!important;text-shadow:0 0 10px rgba(var(--profile-accent),.55)!important}
+.member.adaptive-profile span{color:var(--profile-hex)!important}
+
+/* کارت Arzda هم رنگ استخراج‌شده از تصویر خودش را نگه می‌دارد */
+.arzda.adaptive-profile{
+  border-color:rgba(var(--profile-accent),.65)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(var(--profile-accent),.24),transparent 58%),
+    linear-gradient(145deg,rgba(24,12,54,.98),rgba(7,12,34,.98) 60%,rgba(var(--profile-accent),.10))!important;
+}
+.arzda.adaptive-profile::before{
+  content:""!important;display:block!important;
+  background:radial-gradient(circle,var(--profile-hex),transparent 72%)!important;
+  opacity:.16!important;filter:none!important;
+}
+.arzda.adaptive-profile::after{content:"✦  ✧  ·  ✦  ·  ✧"!important;display:block!important}
+.arzda.adaptive-profile .member-avatar{
+  border-color:var(--profile-hex)!important;
+  box-shadow:0 0 0 5px rgba(var(--profile-accent),.13),0 0 26px rgba(var(--profile-accent),.48)!important;
+}
+.arzda.adaptive-profile .rank{
+  color:#fff!important;
+  background:linear-gradient(110deg,rgba(var(--profile-accent),.55),var(--profile-hex))!important;
 }
 </style>
 
@@ -2139,7 +2185,7 @@ body::after {
 
     <img
         class="clan-logo"
-        src="Leon.webp"
+        src="Leon.png"
         alt="LEON"
         width="150"
         height="150" decoding="async" loading="eager" fetchpriority="high"
@@ -2221,7 +2267,7 @@ body::after {
 
             <img
                 class="member-avatar"
-                src="Amirali.webp"
+                src="Amirali.png"
                 alt="Haj Amir"
                 width="135"
                 height="135"
@@ -2266,7 +2312,7 @@ body::after {
 
             <img
                 class="member-avatar"
-                src="WhiteX.webp"
+                src="WhiteX.png"
                 alt="WhiteX"
                 width="135"
                 height="135"
@@ -2309,7 +2355,7 @@ body::after {
 
             <img
                 class="member-avatar"
-                src="Arzda-profile.webp?v=crimson-20261213"
+                src="Arzda.png"
                 alt="Arzda"
                 width="135"
                 height="135"
@@ -2351,7 +2397,7 @@ body::after {
         <!-- Mobina -->
         <div class="member mobina adaptive-profile">
             <div class="rank">✨ عضو خلاق و فعال LEON</div>
-            <img class="member-avatar" data-profile-image="mobina" src="Mobina.webp" alt="Mobina" width="135" height="135" loading="lazy" decoding="async">
+            <img class="member-avatar" data-profile-image="mobina" src="Mobina.png" alt="Mobina" width="135" height="135" loading="lazy" decoding="async">
             <h2>🌷 Mobina</h2>
             <span>عضو خانواده LEON</span>
             <p>
@@ -3324,7 +3370,7 @@ init();setMode("paint");
   });
   function findMobinaImage(){
     const img=document.querySelector('[data-profile-image="mobina"]');
-    if(img) img.src='Mobina.webp';
+    if(img) img.src='Mobina.png';
   }
   findMobinaImage();
 })();
