@@ -1,4 +1,4 @@
-const CACHE_NAME = "leon-fast-v2";
+const CACHE_NAME = "leon-crimson-master-v3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./ocean-background.webp"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

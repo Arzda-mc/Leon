@@ -2152,6 +2152,65 @@ body::after {
 #leon-bubble-layer span{will-change:transform;contain:layout paint}
 </style>
 
+
+<style id="leon-crimson-master-v3">
+/* Adaptive member colors remain image-derived. Arzda receives a distinct creator identity. */
+.member.adaptive-profile:not(.arzda){
+  border-color:rgba(var(--profile-accent),.68)!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(var(--profile-accent),.19),transparent 56%),linear-gradient(150deg,#111b2a 0%,#07111f 68%,rgba(var(--profile-accent),.12))!important;
+  box-shadow:0 9px 24px rgba(0,0,0,.24),0 0 15px rgba(var(--profile-accent),.14)!important;
+}
+.member.adaptive-profile:not(.arzda)::before{content:""!important;display:block!important;opacity:.17!important;filter:blur(22px)!important}
+.member.adaptive-profile:not(.arzda) .member-avatar{border-color:var(--profile-hex)!important;box-shadow:0 0 0 3px rgba(var(--profile-accent),.12),0 0 17px rgba(var(--profile-accent),.38)!important}
+.member.adaptive-profile:not(.arzda) .rank{background:linear-gradient(110deg,rgba(var(--profile-accent),.55),var(--profile-hex))!important;color:#fff!important}
+
+/* ARZDA / CRIMSON SOVEREIGN: signature frame, layered aura, orbit and ember accents. */
+.member.arzda.adaptive-profile{
+  isolation:isolate!important;position:relative!important;overflow:hidden!important;
+  border:1px solid rgba(255,78,112,.92)!important;border-radius:30px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,34,83,.30),transparent 42%),radial-gradient(ellipse at 4% 82%,rgba(170,12,58,.20),transparent 42%),linear-gradient(145deg,#270713 0%,#130811 48%,#090711 100%)!important;
+  box-shadow:0 0 0 1px rgba(255,48,88,.16),0 0 24px rgba(255,25,72,.27),0 0 58px rgba(190,12,55,.15),0 18px 42px rgba(0,0,0,.38),inset 0 0 34px rgba(255,30,80,.10)!important;
+}
+.member.arzda.adaptive-profile::before{
+  content:""!important;display:block!important;position:absolute!important;inset:-35% -25% auto!important;height:75%!important;width:150%!important;left:-25%!important;top:-22%!important;right:auto!important;
+  border-radius:50%!important;pointer-events:none!important;z-index:0!important;
+  background:radial-gradient(ellipse,rgba(255,30,80,.34) 0%,rgba(210,15,66,.16) 38%,transparent 72%)!important;
+  opacity:.78!important;filter:blur(16px)!important;animation:arzdaCrimsonBreath 5.8s ease-in-out infinite alternate!important;
+}
+.member.arzda.adaptive-profile::after{
+  content:""!important;display:block!important;position:absolute!important;inset:10px!important;z-index:1!important;pointer-events:none!important;border:1px solid rgba(255,120,150,.22)!important;border-radius:23px!important;
+  background:radial-gradient(circle at 12% 16%,rgba(255,190,205,.95) 0 1px,transparent 2px),radial-gradient(circle at 87% 23%,rgba(255,85,125,.9) 0 1px,transparent 2px),radial-gradient(circle at 18% 82%,rgba(255,125,155,.75) 0 1px,transparent 2px),radial-gradient(circle at 83% 78%,rgba(255,205,215,.8) 0 1px,transparent 2px)!important;
+  opacity:.75!important;animation:arzdaFramePulse 4.6s ease-in-out infinite alternate!important;
+}
+.member.arzda.adaptive-profile > *{position:relative;z-index:2}
+.member.arzda.adaptive-profile .rank{
+  color:#fff!important;background:linear-gradient(105deg,#6f092b,#d71950 48%,#ff5579)!important;border:1px solid rgba(255,170,190,.58)!important;
+  box-shadow:0 0 13px rgba(255,34,83,.32),inset 0 1px rgba(255,255,255,.18)!important;letter-spacing:.2px;
+}
+.arzda-avatar-wrap{position:relative;width:166px;height:166px;margin:18px auto 20px;display:grid;place-items:center;isolation:isolate}
+.arzda-avatar-aura{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,95,130,.65);box-shadow:0 0 0 5px rgba(255,42,88,.08),0 0 20px rgba(255,28,76,.35),inset 0 0 18px rgba(255,40,85,.20);animation:arzdaOrbitRing 8s linear infinite;pointer-events:none}
+.arzda-avatar-aura::before,.arzda-avatar-aura::after{content:"";position:absolute;border-radius:50%;width:7px;height:7px;background:#ffd2dc;box-shadow:0 0 9px #ff416d,0 0 18px #ff174f;top:9px;left:25px}
+.arzda-avatar-aura::after{width:5px;height:5px;top:auto;left:auto;right:17px;bottom:24px;background:#ff557b}
+.member.arzda.adaptive-profile .member-avatar{width:146px!important;height:146px!important;margin:0!important;position:relative;z-index:2;border:3px solid #ff9bb2!important;border-radius:50%!important;box-shadow:0 0 0 5px rgba(255,34,83,.15),0 0 22px rgba(255,24,76,.68),0 0 44px rgba(255,35,88,.30)!important;animation:arzdaPortraitPulse 4.2s ease-in-out infinite alternate!important}
+.member.arzda.adaptive-profile h2{color:#fff0f4!important;letter-spacing:2px!important;text-shadow:0 0 8px rgba(255,75,115,.95),0 0 22px rgba(255,20,75,.62)!important}
+.member.arzda.adaptive-profile span{color:#ff9eb6!important;text-shadow:0 0 9px rgba(255,35,85,.36)!important}
+.member.arzda.adaptive-profile p{color:#f8e8ed!important}
+.member.arzda.adaptive-profile .purple-dots i{background:#ff6488!important;box-shadow:0 0 8px #ff315f,0 0 16px rgba(255,30,80,.62)!important}
+@keyframes arzdaCrimsonBreath{from{opacity:.46;transform:scale(.94) translateY(0)}to{opacity:.88;transform:scale(1.06) translateY(5px)}}
+@keyframes arzdaFramePulse{from{opacity:.38}to{opacity:.9}}
+@keyframes arzdaOrbitRing{to{transform:rotate(360deg)}}
+@keyframes arzdaPortraitPulse{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.025);filter:brightness(1.08)}}
+@media(max-width:768px),(hover:none){
+ .member.arzda.adaptive-profile{box-shadow:0 0 18px rgba(255,35,80,.23),0 12px 28px rgba(0,0,0,.28)!important}
+ .arzda-avatar-wrap{width:154px;height:154px}
+ .member.arzda.adaptive-profile .member-avatar{width:136px!important;height:136px!important}
+ .member.arzda.adaptive-profile::before{filter:blur(11px)!important}
+}
+@media(prefers-reduced-motion:reduce){.member.arzda.adaptive-profile::before,.member.arzda.adaptive-profile::after,.arzda-avatar-aura,.member.arzda.adaptive-profile .member-avatar{animation:none!important}}
+/* Low-bandwidth image delivery: browser-native lazy loading and async decode remain enabled. */
+img{max-width:100%;height:auto}
+</style>
+
 </head>
 
 <body>
@@ -2315,7 +2374,7 @@ body::after {
 
             <img
                 class="member-avatar"
-                src="Amirali.png"
+                src="amirali-profile.webp"
                 alt="Haj Amir"
                 width="135"
                 height="135"
@@ -2327,7 +2386,7 @@ body::after {
             </h2>
 
             <span>
-                @LN___AmIrAli
+                @Iamhajamir
             </span>
 
             <p>
@@ -2360,7 +2419,7 @@ body::after {
 
             <img
                 class="member-avatar"
-                src="WhiteX.png"
+                src="whitex-profile.webp"
                 alt="WhiteX"
                 width="135"
                 height="135"
@@ -2372,7 +2431,7 @@ body::after {
             </h2>
 
             <span>
-                عضو LEON
+                @md · عضو LEON
             </span>
 
             <p>
@@ -2397,14 +2456,17 @@ body::after {
                 🥉 طراح و سازنده سایت
             </div>
 
-            <img
-                class="member-avatar"
-                src="Arzda.png?v=crimson-20261213"
-                alt="Arzda"
-                width="135"
-                height="135"
-                loading="lazy" decoding="async"
-            >
+            <div class="arzda-avatar-wrap">
+                <span class="arzda-avatar-aura" aria-hidden="true"></span>
+                <img
+                    class="member-avatar"
+                    src="arzda-profile.webp?v=crimson-20261213"
+                    alt="Arzda"
+                    width="135"
+                    height="135"
+                    loading="lazy" decoding="async"
+                >
+            </div>
 
             <h2>
                 👾 Arzda
@@ -2441,7 +2503,7 @@ body::after {
         <!-- Mobina -->
         <div class="member mobina adaptive-profile">
             <div class="rank">✨ عضو خلاق و فعال LEON</div>
-            <img class="member-avatar" data-profile-image="mobina" src="Mobina.png" alt="Mobina" width="135" height="135" loading="lazy" decoding="async">
+            <img class="member-avatar" data-profile-image="mobina" src="mobina-profile.webp" alt="Mobina" width="135" height="135" loading="lazy" decoding="async">
             <h2>🌷 Mobina</h2>
             <span>عضو خانواده LEON</span>
             <p>
@@ -2616,7 +2678,7 @@ body::after {
             مالک کلن:
             <br>
             <a class="link" href="https://rubika.ir/LN___AmIrAli" target="_blank" rel="noopener noreferrer">
-                حاج امیر | @LN___AmIrAli
+                حاج امیر | @Iamhajamir
             </a>
 
             <br><br>
