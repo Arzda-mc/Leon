@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 
@@ -2211,6 +2211,28 @@ body::after {
 img{max-width:100%;height:auto}
 </style>
 
+
+<style id="leon-arzda-visibility-repair">
+.members { display:flex!important; visibility:visible!important; opacity:1!important; }
+.member.arzda {
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  width:350px;
+  min-height:500px;
+  overflow:visible!important;
+}
+.member.arzda img.member-avatar {
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:135px!important;
+  height:135px!important;
+  object-fit:cover!important;
+  margin:18px auto!important;
+}
+</style>
 </head>
 
 <body>
@@ -2458,13 +2480,13 @@ img{max-width:100%;height:auto}
 
             <div class="arzda-avatar-wrap">
                 <span class="arzda-avatar-aura" aria-hidden="true"></span>
-                <img
+                <img fetchpriority="high"
                     class="member-avatar"
-                    src="arzda-profile.webp?v=crimson-20261213"
+                    src="arzda-profile.webp?v=arzda-visible-20261213212936"
                     alt="Arzda"
                     width="135"
                     height="135"
-                    loading="lazy" decoding="async"
+                    loading="eager" decoding="async"
                 >
             </div>
 
@@ -3509,4 +3531,5 @@ init();setMode("paint");
 
 </body>
 </html>
+
 
