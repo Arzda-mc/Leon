@@ -1,0 +1,12 @@
+{
+  "name": "LEON | کلن لئون",
+  "short_name": "LEON",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09051c",
+  "theme_color": "#09051c",
+  "description": "جامعه Minecraft Bedrock | LEON"
+}

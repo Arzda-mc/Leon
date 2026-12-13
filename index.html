@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#09051c">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
 <meta name="description" content="LEON Clan | Minecraft Bedrock Community">
 <link rel="manifest" href="manifest.webmanifest">
 
@@ -112,7 +114,7 @@ body::before{
    لودر
 ========================= */
 
-.loader{
+.loader{display:none!important;
     position:fixed;
     inset:0;
 
@@ -1589,10 +1591,6 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
         ارتباط
     </a>
 
-    <a href="register.html">ثبت‌نام</a>
-    <a href="login.html">ورود</a>
-    <a href="members.html">اعضای LEON</a>
-
 </nav>
 
 <!-- =========================
@@ -2125,7 +2123,7 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
     }
 
     /* نمایش سایت را به دانلود تصاویر/ویدئوها وابسته نکن */
-    const loaderFailsafe = setTimeout(hideLoader, 1100);
+    const loaderFailsafe = setTimeout(hideLoader, 0);
 
     if (document.readyState === "complete") {
         clearTimeout(loaderFailsafe);
@@ -2411,18 +2409,32 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
             galleryGrid.appendChild(msg);
         }
     }
-    loadGallery();
+    const gallerySection = document.getElementById("gallery");
+    if (gallerySection && "IntersectionObserver" in window) {
+        const galleryObserver = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                galleryObserver.disconnect();
+                loadGallery();
+            }
+        }, {rootMargin:"250px"});
+        galleryObserver.observe(gallerySection);
+    } else {
+        window.addEventListener("load", loadGallery, {once:true});
+    }
 
-    loadSettings();
+    /* Settings are optional: do not delay or block the first screen. */
+    if ("requestIdleCallback" in window) requestIdleCallback(loadSettings, {timeout:3000});
+    else setTimeout(loadSettings, 1200);
 
 })();
 
 </script>
 
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
+document.addEventListener("DOMContentLoaded", function(){
 (function(){
 "use strict";
 const host=document.getElementById("skin3dView"), texCanvas=document.getElementById("skinCanvas");
@@ -2632,6 +2644,7 @@ document.getElementById("newSkin").addEventListener("click",()=>{if(!confirm("ی
 try{const saved=localStorage.getItem("leon-skin-autosave");if(saved){const im=new Image();im.onload=()=>{ctx.drawImage(im,0,0,64,64);refreshTexture();save()};im.src=saved}else save()}catch(e){save()}
 init();setMode("paint");
 })();
+}, {once:true});
 </script>
 
 
@@ -2690,20 +2703,9 @@ init();setMode("paint");
     img.addEventListener('load',()=>applyImageTheme(img));
     if(img.complete) applyImageTheme(img);
   });
-  async function findMobinaImage(){
-    const img=document.querySelector('[data-profile-image="mobina"]'); if(!img) return;
-    try{
-      const res=await fetch(repoApi,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-      if(!res.ok) throw new Error('GitHub API '+res.status);
-      const files=await res.json();
-      const found=files.find(f=>f.type==='file' && /^mobina\.(png|jpe?g|webp|gif)$/i.test(f.name) || f.type==='file' && /^موبینا\.(png|jpe?g|webp|gif)$/i.test(f.name));
-      if(found && found.download_url) img.src=found.download_url;
-      else { img.src='Mobina.png'; }
-    }catch(e){
-      /* در صورت محدودیت API، مسیر استاندارد مخزن حفظ می‌شود. */
-      img.src='Mobina.png';
-      console.info('فایل تصویر Mobina هنوز در ریشه مخزن پیدا نشد.');
-    }
+  function findMobinaImage(){
+    const img=document.querySelector('[data-profile-image="mobina"]');
+    if(img) img.src='Mobina.png';
   }
   findMobinaImage();
 })();
