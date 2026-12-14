@@ -1,0 +1,21 @@
+name = "leon-api"
+main = "worker.js"
+compatibility_date = "2026-12-14"
+workers_dev = true
+
+account_id = "fe3a5f1f78a3c8afa8595a44d6a02e72"
+
+[vars]
+SITE_URL = "https://arzda-mc.github.io/Leon"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "leon-users"
+database_id = "cd2eae56-8c20-424b-8bad-ab2c58d88c49"
+
+[[r2_buckets]]
+binding = "AVATARS"
+bucket_name = "leon-avatars"
+
+[observability]
+enabled = true

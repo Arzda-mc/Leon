@@ -1,0 +1,89 @@
+
+/* LEON red aura profile effects - main stylesheet */
+:root {
+  --leon-red: #ff174f;
+  --leon-red-hot: #ff315f;
+  --leon-red-deep: #7d082b;
+  --leon-ink: #10040c;
+  --leon-glow: rgba(255, 20, 75, .72);
+  --leon-aura-speed: 4.8s;
+}
+.leon-profile {
+  position: relative; isolation: isolate; overflow: visible;
+  background: radial-gradient(ellipse at 50% 0%, #3b071c 0%, #190611 48%, #0c050b 100%);
+  border: 1px solid rgba(255, 55, 103, .72);
+  border-radius: 30px;
+  box-shadow: 0 0 12px rgba(255, 20, 75, .24), 0 0 38px rgba(255, 20, 75, .16), inset 0 0 32px rgba(255, 20, 75, .08);
+}
+.leon-profile::before {
+  content:""; position:absolute; inset:-3px; border-radius:inherit; z-index:-2;
+  background: conic-gradient(from 0deg, transparent 0 20%, #ff174f 28%, transparent 39% 58%, #ff557d 68%, transparent 82%);
+  filter: blur(13px); opacity:.48; animation: leon-border-spin 12s linear infinite;
+}
+.leon-profile::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background: linear-gradient(120deg, transparent 15%, rgba(255,80,120,.06) 48%, transparent 72%);
+  opacity:.8;
+}
+.leon-avatar-wrap {
+  --avatar-size: 146px;
+  position:relative; isolation:isolate; width:var(--avatar-size); height:var(--avatar-size);
+  margin-inline:auto; border-radius:50%; z-index:2;
+}
+.leon-avatar-wrap::before, .leon-avatar-wrap::after {
+  content:""; position:absolute; inset:-10px; border-radius:50%; pointer-events:none;
+}
+.leon-avatar-wrap::before {
+  border:2px solid rgba(255,74,119,.9);
+  box-shadow: 0 0 7px #ff174f, 0 0 18px #ff174f, 0 0 38px rgba(255,23,79,.72);
+  animation: leon-aura-pulse 3.2s ease-in-out infinite;
+}
+.leon-avatar-wrap::after {
+  inset:-17px; border:1px solid rgba(255,95,135,.48);
+  box-shadow:0 0 26px rgba(255,23,79,.45);
+  animation: leon-ring-breathe 4.5s ease-in-out infinite;
+}
+.leon-avatar {
+  display:block; width:100%; height:100%; object-fit:cover; border-radius:50%;
+  border:3px solid #ff426f; position:relative; z-index:2;
+  box-shadow:0 0 12px rgba(255,23,79,.85), 0 0 30px rgba(255,23,79,.52);
+}
+.leon-wing-left,.leon-wing-right {
+  position:absolute; z-index:0; width:clamp(110px, 28vw, 210px);
+  top:50%; pointer-events:none; transform-origin:80% 50%;
+  filter:drop-shadow(0 0 9px rgba(255,20,70,.72));
+  animation: leon-wing-float 5s ease-in-out infinite;
+}
+.leon-wing-left { right:calc(100% - 28px); transform:translateY(-42%) rotate(-8deg); }
+.leon-wing-right { left:calc(100% - 28px); transform:translateY(-42%) scaleX(-1) rotate(-8deg); animation-delay:-2.5s; }
+.leon-feather {
+  position:absolute; z-index:3; width:18px; height:48px; pointer-events:none;
+  background:linear-gradient(90deg,#390617,#a20c35 55%,#ff557b);
+  border-radius:100% 0 100% 0; opacity:.82;
+  box-shadow:0 0 12px rgba(255,24,77,.55);
+  animation:leon-feather-drift 7s ease-in-out infinite;
+}
+.leon-particles {position:absolute;inset:-35px;overflow:visible;pointer-events:none;z-index:4}
+.leon-particles i {
+  position:absolute;width:4px;height:4px;border-radius:50%;background:#ff7b9c;
+  box-shadow:0 0 8px 2px #ff174f; animation:leon-spark 4s ease-in-out infinite;
+}
+.leon-energy {
+  position:absolute; inset:-24px; border-radius:50%; pointer-events:none; z-index:1;
+  background:radial-gradient(circle, transparent 48%, rgba(255,20,75,.16) 60%, transparent 72%);
+  filter:blur(7px); animation:leon-energy 5s ease-in-out infinite;
+}
+@keyframes leon-aura-pulse {0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.055);opacity:1}}
+@keyframes leon-ring-breathe {0%,100%{transform:scale(.98);opacity:.45}50%{transform:scale(1.08);opacity:.9}}
+@keyframes leon-border-spin {to{transform:rotate(360deg)}}
+@keyframes leon-wing-float {0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes leon-feather-drift {0%,100%{translate:0 0;rotate:-12deg}50%{translate:8px -17px;rotate:12deg}}
+@keyframes leon-spark {0%,100%{transform:translateY(8px) scale(.65);opacity:.25}50%{transform:translateY(-15px) scale(1.25);opacity:1}}
+@keyframes leon-energy {0%,100%{transform:scale(.96);opacity:.45}50%{transform:scale(1.1);opacity:.9}}
+@media (prefers-reduced-motion: reduce) {
+  .leon-profile::before,.leon-avatar-wrap::before,.leon-avatar-wrap::after,.leon-wing-left,.leon-wing-right,.leon-feather,.leon-particles i,.leon-energy {animation:none!important}
+}
+@media (max-width:520px) {
+  .leon-wing-left,.leon-wing-right {width:112px;opacity:.82}
+  .leon-profile {margin-inline:8px}
+}

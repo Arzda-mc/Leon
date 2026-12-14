@@ -1,0 +1,7 @@
+
+/* Lower-cost mode for older phones and integrated graphics */
+.leon-profile::before {filter:blur(7px);animation:none}
+.leon-avatar-wrap::after {animation:none;opacity:.5}
+.leon-wing-left,.leon-wing-right {animation:none;filter:drop-shadow(0 0 5px #ff174f88)}
+.leon-particles i:nth-child(n+5) {display:none}
+.leon-energy {animation:none;opacity:.45;filter:blur(4px)}

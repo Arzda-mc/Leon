@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 
@@ -2233,9 +2233,91 @@ img{max-width:100%;height:auto}
   margin:18px auto!important;
 }
 </style>
+  <link rel="stylesheet" href="messenger.css">
+  <link rel="stylesheet" href="assets/leon-aura.css">
+  <link rel="stylesheet" href="assets/lightweight-mobile.css">
+<style id="leon-doom-members-home-patch">
+.member.doom,.member.king-ender,.member.pedro,.member.mamad{min-height:430px}
+.member.doom{--profile-accent:255,151,54;--profile-hex:#ff9736}
+.member.king-ender{--profile-accent:153,112,255;--profile-hex:#9970ff}
+.member.pedro{--profile-accent:48,180,255;--profile-hex:#30b4ff}
+.member.mamad{--profile-accent:67,210,142;--profile-hex:#43d28e}
+.member.adaptive-profile{border-color:rgba(var(--profile-accent),.62)!important;background:radial-gradient(ellipse at 50% 0%,rgba(var(--profile-accent),.22),transparent 58%),linear-gradient(145deg,rgba(17,27,53,.94),rgba(7,12,31,.97) 62%,rgba(var(--profile-accent),.09))!important;box-shadow:0 0 24px rgba(var(--profile-accent),.15),inset 0 0 28px rgba(var(--profile-accent),.07)!important}
+.member.adaptive-profile::before{background:var(--profile-hex)!important}
+.member.adaptive-profile .member-avatar{border-color:var(--profile-hex)!important;box-shadow:0 0 0 4px rgba(var(--profile-accent),.12),0 0 22px rgba(var(--profile-accent),.5)!important}
+.member.adaptive-profile .rank{background:linear-gradient(110deg,rgba(var(--profile-accent),.62),var(--profile-hex))!important;border:1px solid rgba(var(--profile-accent),.55)!important;color:#fff!important}
+.member.adaptive-profile h2{text-shadow:0 0 12px rgba(var(--profile-accent),.65)!important}
+.member.adaptive-profile span{color:var(--profile-hex)!important}
+@media(max-width:760px){
+ nav{top:7px!important;width:calc(100% - 14px)!important;padding:8px 11px!important;gap:12px!important;border-radius:16px!important}
+ nav a{font-size:11px!important;min-height:28px}
+ #lmOpenButton{font-size:11px!important;padding:6px 9px!important}
+ .hero{min-height:100svh!important;padding:78px 14px 28px!important}
+ .clan-logo{width:88px!important;height:88px!important;margin-bottom:13px!important}
+ .logo{font-size:clamp(58px,15vw,82px)!important;letter-spacing:4px!important;line-height:1.05}
+ .hero h2{font-size:22px!important;margin-top:9px!important}
+ .hero p{font-size:13px!important;line-height:1.9!important;max-width:520px;margin-top:10px!important}
+ .buttons{display:flex!important;justify-content:center;flex-wrap:wrap;gap:8px!important;margin-top:18px!important}
+ .btn{font-size:12px!important;padding:10px 16px!important;min-width:125px}
+ .section{padding:48px 12px!important}
+ .title{font-size:clamp(24px,6vw,32px)!important;margin-bottom:22px!important}
+ .glass{padding:17px 14px!important;border-radius:18px!important}
+ .about,.history{font-size:14px!important;line-height:1.95!important}
+ .members{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+ .member{width:100%!important;min-height:0!important;padding:16px 10px!important;border-radius:18px!important}
+ .member-avatar{width:82px!important;height:82px!important;margin:13px auto 10px!important}
+ .arzda .member-avatar{width:92px!important;height:92px!important}
+ .member h2,.arzda h2{font-size:clamp(17px,4.5vw,22px)!important;letter-spacing:0!important;margin:10px 0!important}
+ .member span{font-size:11px!important;overflow-wrap:anywhere}
+ .member p{font-size:11px!important;line-height:1.85!important;margin-top:12px!important}
+ .rank{font-size:10px!important;padding:6px 9px!important}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .gallery-tab{font-size:12px!important;padding:9px 13px!important}
+ .leon-editor{padding:9px!important}
+}
+@media(max-width:390px){
+ .members{grid-template-columns:minmax(0,1fr)!important}
+ .member{padding:19px 15px!important}
+ .member-avatar{width:96px!important;height:96px!important}
+ .member p{font-size:12px!important}
+ .gallery-grid{grid-template-columns:1fr 1fr!important}
+ nav{gap:9px!important}
+ nav a{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.member,.member-avatar{animation:none!important;transition:none!important}}
+</style>
+
+<style id="leon-final-enhancements">
+.leon-iran-clock{position:fixed;z-index:1100;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;max-width:calc(100vw - 28px);padding:9px 13px;border:1px solid rgba(69,246,255,.3);border-radius:16px;background:rgba(5,10,28,.88);box-shadow:0 5px 20px rgba(0,0,0,.22);font:700 12px Tahoma,sans-serif;backdrop-filter:blur(5px)}
+.leon-iran-clock strong{font-size:15px;color:#9ffaff;direction:ltr;font-variant-numeric:tabular-nums}
+.leon-iran-clock span:last-child{color:#d8d5ee}
+#leonExitFullscreen{display:none;position:fixed;z-index:2147483647;top:12px;right:12px;padding:10px 15px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(20,8,18,.92);color:#fff;font:700 13px Tahoma,sans-serif;box-shadow:0 0 18px rgba(255,40,85,.3);cursor:pointer}
+html.leon-fullscreen-active #leonExitFullscreen,body.leon-immersive #leonExitFullscreen{display:block}
+html.leon-fullscreen-active .leon-iran-clock,body.leon-immersive .leon-iran-clock{bottom:12px}
+body.leon-immersive{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:auto!important;z-index:2147483000!important;background:#02040d!important}
+body.leon-immersive nav{top:52px!important}
+.arzda.leon-profile{overflow:visible!important}
+.arzda.leon-profile .arzda-avatar-wrap{overflow:visible!important}
+.arzda.leon-profile .member-avatar{position:relative;z-index:2}
+@media(max-width:600px){
+ .leon-iran-clock{left:8px;bottom:8px;gap:6px;padding:7px 9px;font-size:10px;border-radius:12px}
+ .leon-iran-clock strong{font-size:13px}
+ #leonExitFullscreen{top:8px;right:8px;padding:8px 11px;font-size:12px}
+ .leon-profile .leon-wing-left,.leon-profile .leon-wing-right{width:94px;opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){.leon-profile::before,.leon-profile .leon-avatar-wrap::before,.leon-profile .leon-avatar-wrap::after,.leon-profile .leon-wing-left,.leon-profile .leon-wing-right,.leon-profile .leon-particles i,.leon-profile .leon-energy{animation:none!important}}
+</style>
+
 </head>
 
 <body>
+
+<div id="leonIranClock" class="leon-iran-clock" aria-live="off">
+  <span class="leon-clock-label">🕒 زمان ایران</span>
+  <strong id="leonIranTime">--:--:--</strong>
+  <span id="leonIranDate">در حال دریافت تاریخ...</span>
+</div>
+
 
 <!-- =========================
      موزیک
@@ -2304,6 +2386,9 @@ img{max-width:100%;height:auto}
         ارتباط
     </a>
 
+
+    <a href="./home.html" aria-label="تقویم و ساعت ایران">تقویم</a>
+    <button id="lmOpenButton" type="button">💬 پیام‌رسان</button>
 </nav>
 
 <!-- =========================
@@ -2464,7 +2549,7 @@ img{max-width:100%;height:auto}
 
         <!-- Arzda -->
 
-        <div class="member arzda adaptive-profile">
+        <div class="member arzda adaptive-profile leon-profile">
 <div class="purple-dots">
 
                 <i></i>
@@ -2478,16 +2563,19 @@ img{max-width:100%;height:auto}
                 🥉 طراح و سازنده سایت
             </div>
 
-            <div class="arzda-avatar-wrap">
+            <div class="arzda-avatar-wrap leon-avatar-wrap">
+                <img class="leon-wing-left" src="assets/wings-dark-red.svg" alt="" aria-hidden="true">
+                <img class="leon-wing-right" src="assets/wings-dark-red.svg" alt="" aria-hidden="true">
+                <span class="leon-energy" aria-hidden="true"></span>
                 <span class="arzda-avatar-aura" aria-hidden="true"></span>
-                <img fetchpriority="high"
-                    class="member-avatar"
+                <img class="member-avatar leon-avatar" fetchpriority="high"
                     src="arzda-profile.webp?v=arzda-visible-20261213212936"
                     alt="Arzda"
                     width="135"
                     height="135"
                     loading="eager" decoding="async"
                 >
+                    <span class="leon-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </div>
 
             <h2>
@@ -2520,22 +2608,33 @@ img{max-width:100%;height:auto}
 
             </p>
 
+        </div>        <!-- LEON MEMBER UPDATE: DOOM + NEW MANAGERS -->
+        <div class="member doom adaptive-profile">
+            <div class="rank">🛡️ ادمین کلن</div>
+            <img class="member-avatar" data-profile-image="doom" src="doom-profile.webp" alt="Doom" width="135" height="135" loading="lazy" decoding="async">
+            <h2>⚡ Doom</h2>
+            <span>@Srafillll · مدیریت و پشتیبانی</span>
+            <p>Doom از اعضای مدیریتی LEON است و در حفظ نظم، همراهی اعضا و رسیدگی به جریان فعالیت‌های کلن نقش دارد.<br><br>حضور او به هماهنگی بهتر تیم و ایجاد فضایی منظم و دوستانه برای اعضای LEON کمک می‌کند.</p>
         </div>
-
-        <!-- Mobina -->
-        <div class="member mobina adaptive-profile">
-            <div class="rank">✨ عضو خلاق و فعال LEON</div>
-            <img class="member-avatar" data-profile-image="mobina" src="mobina-profile.webp" alt="Mobina" width="135" height="135" loading="lazy" decoding="async">
-            <h2>🌷 Mobina</h2>
-            <span>عضو خانواده LEON</span>
-            <p>
-                موبینا از اعضای خلاق و خوش‌ذوق خانواده LEON است که با نگاه تازه، انرژی مثبت و علاقه‌اش به دنیای Minecraft Bedrock شناخته می‌شود.
-                <br><br>
-                او به همکاری گروهی، ایده‌پردازی و ساختن تجربه‌ای دوستانه برای اعضا اهمیت می‌دهد و تلاش می‌کند در فعالیت‌های کامیونیتی سهمی مؤثر داشته باشد.
-                <br><br>
-                حضور موبینا نمادی از تنوع، همراهی و روحیه‌ی پیشرفت در مسیر LEON است.
-            </p>
+        <div class="member king-ender adaptive-profile">
+            <div class="rank">👑 مدیر کلن</div>
+            <img class="member-avatar" data-profile-image="king-ender" src="king-ender-avatar.svg" alt="King Ender" width="135" height="135" loading="lazy" decoding="async">
+            <h2>🟣 King Ender</h2><span>@king___ender</span>
+            <p>کینگ اندر از مدیران LEON است؛ عضوی که در هماهنگی کارهای کلن، پیگیری امور اعضا و پیشبرد فعالیت‌های گروهی همراه تیم مدیریت است.<br><br>هدف او کمک به حفظ انسجام مجموعه و بهتر شدن تجربه‌ی حضور بازیکنان در خانواده‌ی LEON است.</p>
         </div>
+        <div class="member pedro adaptive-profile">
+            <div class="rank">🤝 مدیر کلن</div>
+            <img class="member-avatar" data-profile-image="pedro" src="pedro-avatar.svg" alt="Pedro" width="135" height="135" loading="lazy" decoding="async">
+            <h2>🔷 Pedro</h2><span>@Nikto313</span>
+            <p>پدرو از مدیران LEON است و در هماهنگی اعضا، پیگیری فعالیت‌های گروه و کمک به پیشرفت برنامه‌های کلن مشارکت می‌کند.<br><br>رویکرد او بر همکاری تیمی، ارتباط سازنده و حفظ فضای دوستانه‌ی کامیونیتی استوار است.</p>
+        </div>
+        <div class="member mamad adaptive-profile">
+            <div class="rank">🌟 مدیر کلن</div>
+            <img class="member-avatar" data-profile-image="mamad" src="mamad-avatar.svg" alt="Mamad" width="135" height="135" loading="lazy" decoding="async">
+            <h2>🟢 Mamad</h2><span>@MMD26MMD</span>
+            <p>ممد از اعضای تیم مدیریت LEON است و در رسیدگی به امور روزمره، هماهنگی فعالیت‌ها و همراهی بازیکنان نقش دارد.<br><br>او با همکاری در کنار دیگر مدیران، به منظم‌تر شدن کارها و رشد جامعه‌ی LEON کمک می‌کند.</p>
+        </div>
+        <!-- Mobina profile was renamed to Doom above. -->
     
     </div>
 
@@ -3529,6 +3628,30 @@ init();setMode("paint");
   <span></span><span></span><span></span><span></span>
 </div>
 
+<div id="leonMessengerRoot" aria-label="پیام‌رسان LEON">
+ <div class="lm-shell">
+  <aside class="lm-side">
+   <div class="lm-brand"><div>LEON<small>COMMUNITY MESSENGER</small></div><span>♛</span></div>
+   <div class="lm-room"><strong>💬 گپ LEON</strong><span>اتاق گفت‌وگوی رسمی کلن</span></div>
+   <div class="lm-side-card"><h3>🕒 ساعت ایران</h3><div id="lmClock">--:--:--</div><div id="lmDate">در حال دریافت زمان...</div></div>
+   <div class="lm-side-card"><h3>🏆 برترین اعضا</h3><div id="lmLeaders">در حال دریافت رتبه‌بندی...</div></div>
+   <div class="lm-side-bottom">
+    <div class="lm-music">🎵 موسیقی مشترک <button class="lm-btn" id="lmMusicToggle">پخش موسیقی</button><input id="lmVolume" type="range" min="0" max="1" step=".05" value=".35" aria-label="بلندی موسیقی"></div>
+    <button class="lm-btn" id="lmClose">← بازگشت به سایت</button>
+   </div>
+  </aside>
+  <main class="lm-main">
+   <header class="lm-top"><div><div class="lm-room-title">💬 گپ LEON</div><div class="lm-room-sub">گفت‌وگوی اعضای کلن · واردشده به‌عنوان <span id="lmMe">عضو</span></div></div><div class="lm-top-actions"><button class="lm-btn" id="lmCloseTop">بستن</button></div></header>
+   <section class="lm-messages" id="lmMessages" aria-live="polite"><div class="lm-empty">💜<br>به گپ LEON خوش آمدی<br><small>اولین پیام را تو بنویس.</small></div></section>
+   <footer class="lm-compose-wrap"><form id="lmCompose" onsubmit="return false"><textarea id="lmText" maxlength="1000" rows="1" placeholder="پیامت را بنویس... (Enter برای ارسال)" aria-label="متن پیام"></textarea><button id="lmSend" type="button">ارسال ↗</button></form><div id="lmStatus" role="status">در حال اتصال...</div></footer>
+  </main>
+ </div>
+</div>
+<script src="messenger.js" defer></script>
+
+<button id="leonExitFullscreen" type="button" aria-label="خروج از حالت تمام‌صفحه">✕ خروج از تمام‌صفحه</button>
+
+<script src="assets/leon-enhancements.js" defer></script>
 </body>
 </html>
 

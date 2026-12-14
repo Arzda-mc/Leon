@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090510">
+<title>LEON Private Studio</title>
+<link rel="stylesheet" href="users.css">
+<style>
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;padding:24px 14px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#51208055,transparent 55%),linear-gradient(145deg,#08050f,#12091f 55%,#05030a);font-family:Tahoma,Arial,sans-serif;color:#fff}
+.studio{width:min(450px,100%);padding:30px 25px;border:1px solid #bd79ff55;border-radius:26px;background:#160d21e8;box-shadow:0 20px 70px #0009,0 0 35px #922be51c;text-align:center;position:relative;overflow:hidden}
+.studio:before{content:"";position:absolute;top:0;left:15%;width:70%;height:2px;background:linear-gradient(90deg,transparent,#d8a4ff,transparent)}
+.logo{font-size:35px;font-weight:900;letter-spacing:5px;color:#e5b7ff;text-shadow:0 0 22px #a855f7}
+.tag{color:#c4a6d9;font-size:13px;margin:9px 0 25px}
+.lock{width:66px;height:66px;margin:0 auto 15px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#7134a5,#25133e);border:1px solid #d5a5ff55;font-size:29px;box-shadow:0 0 28px #9333ea30}
+h1{font-size:21px;margin:8px 0;color:#f5eaff}
+input{width:100%;padding:14px;margin:8px 0;border-radius:13px;border:1px solid #704b8b;background:#0d0815;color:white;font:inherit;outline:none}
+input:focus{border-color:#c084fc;box-shadow:0 0 0 3px #a855f722}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:13px;background:linear-gradient(100deg,#9333ea,#6d28d9);color:white;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.switch{background:transparent;border:1px solid #704b8b;color:#dfc4f4}
+#msg{min-height:25px;color:#fda4af;font-size:13px;overflow-wrap:anywhere}
+.hint{color:#bba5cb;font-size:11px;line-height:1.9}
+.foot{color:#9e86b4;font-size:11px;margin-top:20px}
+.back{display:inline-block;margin-top:15px;color:#c4a6d9;text-decoration:none;font-size:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="studio">
+<div class="logo">LEON</div>
+<div class="tag">PRIVATE MEMBER SPACE</div>
+<div class="lock">♛</div>
+
+<section id="loginBox">
+<h1>ورود به فضای اختصاصی</h1>
+<p class="tag">اگر قبلاً حساب ساخته‌ای، وارد شو.</p>
+<form id="loginForm">
+<input name="username" autocomplete="username" placeholder="نام کاربری انگلیسی" minlength="3" maxlength="20" required>
+<input name="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required>
+<button id="loginBtn" type="submit">ورود به حساب</button>
+</form>
+<button class="switch" id="showRegister" type="button">ساخت حساب جدید</button>
+</section>
+
+<section id="registerBox" hidden>
+<h1>ساخت حساب LEON</h1>
+<p class="tag">اطلاعات خودت را وارد کن و حساب بساز.</p>
+<form id="registerForm">
+<input name="username" autocomplete="username" placeholder="نام کاربری انگلیسی (مثلاً Arzda)" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required>
+<input name="displayName" autocomplete="name" placeholder="نام نمایشی (فارسی یا انگلیسی)" maxlength="35" required>
+<input name="email" type="email" autocomplete="email" placeholder="ایمیل شخصی خودت" required>
+<input name="password" type="password" autocomplete="new-password" placeholder="رمز عبور، حداقل ۸ نویسه" minlength="8" maxlength="128" required>
+<button id="registerBtn" type="submit">ثبت‌نام و ساخت حساب</button>
+</form>
+<button class="switch" id="showLogin" type="button">قبلاً حساب ساخته‌ام، ورود</button>
+<p class="hint">ایمیل باید معتبر و متعلق به خودت باشد. رمز عبورت را محرمانه نگه دار.</p>
+</section>
+
+<p id="msg" role="status" aria-live="polite"></p>
+<a class="back" href="index.html">بازگشت به سایت LEON</a>
+<div class="foot">LEON PRIVATE STUDIO · SECURE ACCOUNT ACCESS</div>
+</main>
+
+<script src="users.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const loginBox = $('loginBox');
+const registerBox = $('registerBox');
+const msg = $('msg');
+
+$('showRegister').onclick = () => {
+    msg.textContent = '';
+    loginBox.hidden = true;
+    registerBox.hidden = false;
+};
+
+$('showLogin').onclick = () => {
+    msg.textContent = '';
+    registerBox.hidden = true;
+    loginBox.hidden = false;
+};
+
+$('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('loginBtn');
+    const f = new FormData(e.target);
+    btn.disabled = true;
+    btn.textContent = 'در حال ورود...';
+    msg.textContent = '';
+
+    try {
+        await api('/api/login', {
+            username: String(f.get('username')).trim(),
+            password: f.get('password')
+        });
+        msg.style.color = '#86efac';
+        msg.textContent = 'ورود موفق بود. در حال انتقال...';
+        location.href = new URLSearchParams(location.search).get('next') === 'messenger' ? 'profile.html?edit=1&next=messenger' : 'profile.html?edit=1';
+    } catch (err) {
+        msg.style.color = '#fda4af';
+        msg.textContent = err.message || 'ورود ناموفق بود.';
+        btn.disabled = false;
+        btn.textContent = 'ورود به حساب';
+    }
+});
+
+$('registerForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('registerBtn');
+    const f = new FormData(e.target);
+    btn.disabled = true;
+    btn.textContent = 'در حال ساخت حساب...';
+    msg.textContent = '';
+
+    try {
+        await api('/api/register', {
+            username: String(f.get('username')).trim(),
+            displayName: String(f.get('displayName')).trim(),
+            email: String(f.get('email')).trim(),
+            password: f.get('password')
+        });
+
+        msg.style.color = '#86efac';
+        msg.textContent = 'حساب ساخته شد. در حال انتقال به پروفایل...';
+        location.href = new URLSearchParams(location.search).get('next') === 'messenger' ? 'profile.html?edit=1&next=messenger' : 'profile.html?edit=1';
+    } catch (err) {
+        msg.style.color = '#fda4af';
+        msg.textContent = err.message || 'ثبت‌نام ناموفق بود.';
+        btn.disabled = false;
+        btn.textContent = 'ثبت‌نام و ساخت حساب';
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b20"><meta name="description" content="ساعت و تقویم ایران | LEON">
+<title>خانه LEON | ساعت و تقویم ایران</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 0,#20315d,#080b20 60%,#03040c);color:#fff;font-family:Tahoma,sans-serif}
+main{width:min(620px,100%);padding:clamp(22px,6vw,42px);text-align:center;border:1px solid #5b75bd66;border-radius:28px;background:#101831d9;box-shadow:0 20px 70px #0008,0 0 35px #5d65ff20}
+.logo{font-size:clamp(42px,12vw,72px);font-weight:900;letter-spacing:5px;color:#fff;text-shadow:0 0 22px #51dfff}
+h1{font-size:clamp(20px,5vw,30px);margin:8px 0 26px}.time{font-size:clamp(35px,10vw,58px);font-weight:900;direction:ltr;color:#a6faff;font-variant-numeric:tabular-nums;text-shadow:0 0 22px #22d3ee55}
+.date{font-size:clamp(17px,4vw,23px);line-height:2;margin:12px 0 25px;color:#e4dcff}
+a{display:inline-block;margin:6px;padding:12px 20px;border-radius:15px;text-decoration:none;color:#06121c;font-weight:bold;background:linear-gradient(110deg,#5deaff,#a78bfa)}
+small{display:block;color:#9da9c7;margin-top:24px}
+</style></head>
+<body><main><div class="logo">LEON</div><h1>ساعت و تقویم ایران</h1><div class="time" id="time">--:--:--</div><div class="date" id="date">در حال دریافت تاریخ...</div><a href="index.html">ورود به سایت LEON</a><small>زمان بر اساس منطقه زمانی Asia/Tehran</small></main>
+<script>
+(()=>{const t=document.getElementById('time'),d=document.getElementById('date');const tick=()=>{const n=new Date();t.textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(n);d.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(n)};tick();setInterval(tick,1000)})();
+</script></body></html>
