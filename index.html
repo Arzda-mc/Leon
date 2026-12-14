@@ -2233,9 +2233,6 @@ img{max-width:100%;height:auto}
   margin:18px auto!important;
 }
 </style>
-  <link rel="stylesheet" href="messenger.css">
-  <link rel="stylesheet" href="assets/leon-aura.css">
-  <link rel="stylesheet" href="assets/lightweight-mobile.css">
 <style id="leon-doom-members-home-patch">
 .member.doom,.member.king-ender,.member.pedro,.member.mamad{min-height:430px}
 .member.doom{--profile-accent:255,151,54;--profile-hex:#ff9736}
@@ -2251,7 +2248,6 @@ img{max-width:100%;height:auto}
 @media(max-width:760px){
  nav{top:7px!important;width:calc(100% - 14px)!important;padding:8px 11px!important;gap:12px!important;border-radius:16px!important}
  nav a{font-size:11px!important;min-height:28px}
- #lmOpenButton{font-size:11px!important;padding:6px 9px!important}
  .hero{min-height:100svh!important;padding:78px 14px 28px!important}
  .clan-logo{width:88px!important;height:88px!important;margin-bottom:13px!important}
  .logo{font-size:clamp(58px,15vw,82px)!important;letter-spacing:4px!important;line-height:1.05}
@@ -2286,38 +2282,10 @@ img{max-width:100%;height:auto}
 }
 @media(prefers-reduced-motion:reduce){.member,.member-avatar{animation:none!important;transition:none!important}}
 </style>
-
-<style id="leon-final-enhancements">
-.leon-iran-clock{position:fixed;z-index:1100;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;max-width:calc(100vw - 28px);padding:9px 13px;border:1px solid rgba(69,246,255,.3);border-radius:16px;background:rgba(5,10,28,.88);box-shadow:0 5px 20px rgba(0,0,0,.22);font:700 12px Tahoma,sans-serif;backdrop-filter:blur(5px)}
-.leon-iran-clock strong{font-size:15px;color:#9ffaff;direction:ltr;font-variant-numeric:tabular-nums}
-.leon-iran-clock span:last-child{color:#d8d5ee}
-#leonExitFullscreen{display:none;position:fixed;z-index:2147483647;top:12px;right:12px;padding:10px 15px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(20,8,18,.92);color:#fff;font:700 13px Tahoma,sans-serif;box-shadow:0 0 18px rgba(255,40,85,.3);cursor:pointer}
-html.leon-fullscreen-active #leonExitFullscreen,body.leon-immersive #leonExitFullscreen{display:block}
-html.leon-fullscreen-active .leon-iran-clock,body.leon-immersive .leon-iran-clock{bottom:12px}
-body.leon-immersive{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;overflow:auto!important;z-index:2147483000!important;background:#02040d!important}
-body.leon-immersive nav{top:52px!important}
-.arzda.leon-profile{overflow:visible!important}
-.arzda.leon-profile .arzda-avatar-wrap{overflow:visible!important}
-.arzda.leon-profile .member-avatar{position:relative;z-index:2}
-@media(max-width:600px){
- .leon-iran-clock{left:8px;bottom:8px;gap:6px;padding:7px 9px;font-size:10px;border-radius:12px}
- .leon-iran-clock strong{font-size:13px}
- #leonExitFullscreen{top:8px;right:8px;padding:8px 11px;font-size:12px}
- .leon-profile .leon-wing-left,.leon-profile .leon-wing-right{width:94px;opacity:.8}
-}
-@media(prefers-reduced-motion:reduce){.leon-profile::before,.leon-profile .leon-avatar-wrap::before,.leon-profile .leon-avatar-wrap::after,.leon-profile .leon-wing-left,.leon-profile .leon-wing-right,.leon-profile .leon-particles i,.leon-profile .leon-energy{animation:none!important}}
-</style>
-
+    <link rel="stylesheet" href="assets/css/leon-profile-fx.css">
 </head>
 
 <body>
-
-<div id="leonIranClock" class="leon-iran-clock" aria-live="off">
-  <span class="leon-clock-label">🕒 زمان ایران</span>
-  <strong id="leonIranTime">--:--:--</strong>
-  <span id="leonIranDate">در حال دریافت تاریخ...</span>
-</div>
-
 
 <!-- =========================
      موزیک
@@ -2388,7 +2356,6 @@ body.leon-immersive nav{top:52px!important}
 
 
     <a href="./home.html" aria-label="تقویم و ساعت ایران">تقویم</a>
-    <button id="lmOpenButton" type="button">💬 پیام‌رسان</button>
 </nav>
 
 <!-- =========================
@@ -2549,7 +2516,7 @@ body.leon-immersive nav{top:52px!important}
 
         <!-- Arzda -->
 
-        <div class="member arzda adaptive-profile leon-profile">
+        <div class="member arzda adaptive-profile leonfx-card">
 <div class="purple-dots">
 
                 <i></i>
@@ -2563,21 +2530,17 @@ body.leon-immersive nav{top:52px!important}
                 🥉 طراح و سازنده سایت
             </div>
 
-            <div class="arzda-avatar-wrap leon-avatar-wrap">
-                <img class="leon-wing-left" src="assets/wings-dark-red.svg" alt="" aria-hidden="true">
-                <img class="leon-wing-right" src="assets/wings-dark-red.svg" alt="" aria-hidden="true">
-                <span class="leon-energy" aria-hidden="true"></span>
-                <span class="arzda-avatar-aura" aria-hidden="true"></span>
-                <img class="member-avatar leon-avatar" fetchpriority="high"
-                    src="arzda-profile.webp?v=arzda-visible-20261213212936"
-                    alt="Arzda"
-                    width="135"
-                    height="135"
-                    loading="eager" decoding="async"
-                >
-                    <span class="leon-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <div class="leonfx-stage" aria-label="افکت اختصاصی پروفایل Arzda">
+                <img class="leonfx-wing left" src="assets/svg/red-energy.svg" alt="" aria-hidden="true">
+                <img class="leonfx-wing right" src="assets/svg/red-energy.svg" alt="" aria-hidden="true">
+                <span class="leonfx-halo" aria-hidden="true"></span>
+                <img class="leonfx-loop" src="assets/animation/leon-anime-loop.webp" alt="تصویر انیمه‌ای متحرک پروفایل Arzda" width="256" height="256" loading="eager" decoding="async">
+                <img class="leonfx-butterfly b1" src="assets/svg/butterfly.svg" alt="" aria-hidden="true">
+                <img class="leonfx-butterfly b2" src="assets/svg/butterfly.svg" alt="" aria-hidden="true">
+                <img class="leonfx-feather f1" src="assets/svg/feather.svg" alt="" aria-hidden="true">
+                <img class="leonfx-feather f2" src="assets/svg/feather.svg" alt="" aria-hidden="true">
+                <span class="leonfx-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>
-
             <h2>
                 👾 Arzda
             </h2>
@@ -2634,7 +2597,18 @@ body.leon-immersive nav{top:52px!important}
             <h2>🟢 Mamad</h2><span>@MMD26MMD</span>
             <p>ممد از اعضای تیم مدیریت LEON است و در رسیدگی به امور روزمره، هماهنگی فعالیت‌ها و همراهی بازیکنان نقش دارد.<br><br>او با همکاری در کنار دیگر مدیران، به منظم‌تر شدن کارها و رشد جامعه‌ی LEON کمک می‌کند.</p>
         </div>
-        <!-- Mobina profile was renamed to Doom above. -->
+        <!-- /LEON MEMBER UPDATE -->
+            <img class="member-avatar" data-profile-image="mobina" src="mobina-profile.webp" alt="Mobina" width="135" height="135" loading="lazy" decoding="async">
+            <h2>🌷 Mobina</h2>
+            <span>عضو خانواده LEON</span>
+            <p>
+                موبینا از اعضای خلاق و خوش‌ذوق خانواده LEON است که با نگاه تازه، انرژی مثبت و علاقه‌اش به دنیای Minecraft Bedrock شناخته می‌شود.
+                <br><br>
+                او به همکاری گروهی، ایده‌پردازی و ساختن تجربه‌ای دوستانه برای اعضا اهمیت می‌دهد و تلاش می‌کند در فعالیت‌های کامیونیتی سهمی مؤثر داشته باشد.
+                <br><br>
+                حضور موبینا نمادی از تنوع، همراهی و روحیه‌ی پیشرفت در مسیر LEON است.
+            </p>
+        </div>
     
     </div>
 
@@ -3627,31 +3601,6 @@ init();setMode("paint");
   <span></span><span></span><span></span><span></span>
   <span></span><span></span><span></span><span></span>
 </div>
-
-<div id="leonMessengerRoot" aria-label="پیام‌رسان LEON">
- <div class="lm-shell">
-  <aside class="lm-side">
-   <div class="lm-brand"><div>LEON<small>COMMUNITY MESSENGER</small></div><span>♛</span></div>
-   <div class="lm-room"><strong>💬 گپ LEON</strong><span>اتاق گفت‌وگوی رسمی کلن</span></div>
-   <div class="lm-side-card"><h3>🕒 ساعت ایران</h3><div id="lmClock">--:--:--</div><div id="lmDate">در حال دریافت زمان...</div></div>
-   <div class="lm-side-card"><h3>🏆 برترین اعضا</h3><div id="lmLeaders">در حال دریافت رتبه‌بندی...</div></div>
-   <div class="lm-side-bottom">
-    <div class="lm-music">🎵 موسیقی مشترک <button class="lm-btn" id="lmMusicToggle">پخش موسیقی</button><input id="lmVolume" type="range" min="0" max="1" step=".05" value=".35" aria-label="بلندی موسیقی"></div>
-    <button class="lm-btn" id="lmClose">← بازگشت به سایت</button>
-   </div>
-  </aside>
-  <main class="lm-main">
-   <header class="lm-top"><div><div class="lm-room-title">💬 گپ LEON</div><div class="lm-room-sub">گفت‌وگوی اعضای کلن · واردشده به‌عنوان <span id="lmMe">عضو</span></div></div><div class="lm-top-actions"><button class="lm-btn" id="lmCloseTop">بستن</button></div></header>
-   <section class="lm-messages" id="lmMessages" aria-live="polite"><div class="lm-empty">💜<br>به گپ LEON خوش آمدی<br><small>اولین پیام را تو بنویس.</small></div></section>
-   <footer class="lm-compose-wrap"><form id="lmCompose" onsubmit="return false"><textarea id="lmText" maxlength="1000" rows="1" placeholder="پیامت را بنویس... (Enter برای ارسال)" aria-label="متن پیام"></textarea><button id="lmSend" type="button">ارسال ↗</button></form><div id="lmStatus" role="status">در حال اتصال...</div></footer>
-  </main>
- </div>
-</div>
-<script src="messenger.js" defer></script>
-
-<button id="leonExitFullscreen" type="button" aria-label="خروج از حالت تمام‌صفحه">✕ خروج از تمام‌صفحه</button>
-
-<script src="assets/leon-enhancements.js" defer></script>
 </body>
 </html>
 

@@ -1,0 +1,37 @@
+
+/* LEON profile animation: lightweight overlay */
+.leonfx-card{position:relative;isolation:isolate;overflow:visible}
+.leonfx-stage{position:relative;isolation:isolate;width:clamp(104px,34vw,154px);aspect-ratio:1;margin:18px auto 24px;z-index:3}
+.leonfx-avatar{position:relative;z-index:3;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;border:2px solid #ff4775;box-shadow:0 0 8px #ff174f,0 0 20px #ff174f99}
+.leonfx-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:3}
+.leonfx-halo{position:absolute;inset:-13px;border-radius:50%;z-index:1;pointer-events:none;border:2px solid #ff315f;box-shadow:0 0 8px #ff174f,0 0 23px #ff174f99,0 0 44px #ff174f44;animation:leonfx-pulse 3.8s ease-in-out infinite}
+.leonfx-halo:after{content:"";position:absolute;inset:-8px;border:1px solid #ff7d9d88;border-radius:50%;animation:leonfx-spin 16s linear infinite}
+.leonfx-wing{position:absolute;z-index:0;top:24%;width:clamp(72px,24vw,116px);height:auto;filter:drop-shadow(0 0 7px #ff174f99);pointer-events:none;animation:leonfx-wing 5.5s ease-in-out infinite}
+.leonfx-wing.left{right:78%;transform:rotate(-13deg)}
+.leonfx-wing.right{left:78%;transform:scaleX(-1) rotate(-13deg);animation-delay:-2.7s}
+.leonfx-butterfly{position:absolute;width:21px;height:17px;z-index:5;pointer-events:none;filter:drop-shadow(0 0 6px #ff174f);animation:leonfx-float 6s ease-in-out infinite}
+.leonfx-butterfly.b1{left:-19%;top:4%}.leonfx-butterfly.b2{right:-18%;top:48%;width:16px;animation-delay:-2s}
+.leonfx-feather{position:absolute;width:14px;height:34px;z-index:4;pointer-events:none;filter:drop-shadow(0 0 5px #ff174f);animation:leonfx-drift 7s ease-in-out infinite}
+.leonfx-feather.f1{left:-13%;bottom:0}.leonfx-feather.f2{right:-12%;top:2%;animation-delay:-3.4s}
+.leonfx-sparks{position:absolute;inset:-24px;z-index:4;pointer-events:none}
+.leonfx-sparks i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ff9bb4;box-shadow:0 0 8px 2px #ff174f;animation:leonfx-spark 4.5s ease-in-out infinite}
+.leonfx-sparks i:nth-child(1){left:8%;top:18%}.leonfx-sparks i:nth-child(2){right:5%;top:28%;animation-delay:-1s}.leonfx-sparks i:nth-child(3){left:18%;bottom:8%;animation-delay:-2s}.leonfx-sparks i:nth-child(4){right:20%;bottom:4%;animation-delay:-3s}
+@keyframes leonfx-pulse{0%,100%{transform:scale(1);opacity:.82}50%{transform:scale(1.045);opacity:1}}
+@keyframes leonfx-spin{to{transform:rotate(360deg)}}
+@keyframes leonfx-wing{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes leonfx-float{0%,100%{translate:0 4px;rotate:-8deg}50%{translate:7px -12px;rotate:10deg}}
+@keyframes leonfx-drift{0%,100%{translate:0 0;rotate:-10deg}50%{translate:7px -15px;rotate:13deg}}
+@keyframes leonfx-spark{0%,100%{translate:0 7px;opacity:.2}50%{translate:0 -10px;opacity:1}}
+@media(prefers-reduced-motion:reduce){.leonfx-halo,.leonfx-halo:after,.leonfx-wing,.leonfx-butterfly,.leonfx-feather,.leonfx-sparks i{animation:none!important}}
+@media(max-width:480px){.leonfx-wing{width:72px}.leonfx-butterfly{width:15px;height:12px}.leonfx-sparks{inset:-16px}}
+
+/* LEON Arzda animated profile integration */
+.member.arzda.leonfx-card { overflow: visible !important; isolation: isolate; }
+.member.arzda.leonfx-card .leonfx-stage { margin: 24px auto 34px; }
+.member.arzda.leonfx-card .leonfx-loop { display:block !important; width:100% !important; height:100% !important; max-width:none !important; border-radius:50% !important; object-fit:cover !important; }
+.member.arzda.leonfx-card .leonfx-stage img { max-width:none; }
+.member.arzda.leonfx-card .rank { position:relative; z-index:6; }
+@media (max-width:520px) {
+  .member.arzda.leonfx-card { overflow:visible !important; }
+  .member.arzda.leonfx-card .leonfx-stage { width:clamp(104px,34vw,146px); }
+}
