@@ -4,6 +4,22 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* LEON: force desktop layout on phones, while leaving desktop browsers unchanged. */
+(function () {
+  try {
+    var smallTouchScreen =
+      Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight) <= 900 &&
+      (window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0);
+    if (smallTouchScreen) {
+      var viewport = document.querySelector('meta[name="viewport"]');
+      if (viewport) viewport.setAttribute('content', 'width=1024, viewport-fit=cover');
+    }
+  } catch (e) {
+    /* Keep the normal responsive layout if viewport detection is unavailable. */
+  }
+})();
+</script>
 <meta name="theme-color" content="#031b2b">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
@@ -2464,6 +2480,27 @@ img{max-width:100%;height:auto}
 }
 </style>
 
+<!-- LEON_DESKTOP_MOBILE_MODE -->
+<script>
+(function () {
+  try {
+    var smallTouchScreen =
+      Math.min(
+        window.screen.width || window.innerWidth,
+        window.screen.height || window.innerHeight
+      ) <= 900 &&
+      (window.matchMedia('(pointer: coarse)').matches ||
+       (navigator.maxTouchPoints || 0) > 0);
+
+    if (smallTouchScreen) {
+      var viewport = document.querySelector('meta[name="viewport"]');
+      if (viewport) {
+        viewport.setAttribute('content', 'width=1024, viewport-fit=cover');
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 
 <body>
@@ -3561,7 +3598,7 @@ function buildModel(){
 function init(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0b20);
  camera=new THREE.PerspectiveCamera(38,1,.1,1000);camera.position.set(42,31,58);
- renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,window.matchMedia("(max-width:768px)").matches?1.25:1.5));
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,window.matchMedia("(pointer:coarse)").matches?1.25:1.5));
  renderer.outputEncoding=THREE.sRGBEncoding;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  renderer.toneMappingExposure=1.12;
