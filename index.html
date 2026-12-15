@@ -2465,6 +2465,59 @@ img{max-width:100%;height:auto}
 </style>
 
 <script defer src="./leon-mobile-desktop.js?v=20261215-105810"></script>
+
+<!-- LEON_GLOBAL_OCEAN_BACKGROUND_V2 -->
+<style id="leon-global-ocean-background-v2">
+html {
+    position: relative !important;
+    isolation: isolate !important;
+    min-height: 100% !important;
+    background-color: #031a32 !important;
+}
+
+/* لایه مستقل اقیانوس، پشت تمام محتوای سایت */
+html::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(1, 13, 31, .16) 0%,
+            rgba(1, 12, 30, .34) 55%,
+            rgba(0, 8, 24, .62) 100%
+        ),
+        url("./ocean-background.webp") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+}
+
+/* حذف پس‌زمینه‌های قبلی body تا تصویر اصلی پوشیده نشود */
+body {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    background-attachment: initial !important;
+    position: relative !important;
+    isolation: isolate !important;
+    min-height: 100vh !important;
+}
+
+/* حفظ خوانایی پنل‌های شیشه‌ای */
+nav,
+.glass,
+.member,
+.gallery-card,
+.leon-editor,
+.skin3d-stage {
+    background-color: rgba(2, 20, 43, .72) !important;
+}
+</style>
+<!-- END LEON_GLOBAL_OCEAN_BACKGROUND_V2 -->
+
 </head>
 
 <body>
