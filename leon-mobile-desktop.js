@@ -1,103 +1,102 @@
-(function () {
+(() => {
   "use strict";
 
-  var KEY = "leon_desktop_mobile_enabled";
-  var MOBILE_VIEWPORT = "width=device-width, initial-scale=1.0, viewport-fit=cover";
-  var DESKTOP_VIEWPORT = "width=1024, initial-scale=1, viewport-fit=cover";
+  const STORAGE_KEY = "leon_desktop_mobile_enabled";
+  const viewport = document.querySelector('meta[name="viewport"]');
 
-  var isMobile =
-    window.matchMedia("(pointer: coarse)").matches ||
-    (navigator.maxTouchPoints || 0) > 0;
+  const isMobile = () => {
+    try {
+      const minSide = Math.min(
+        screen.width || innerWidth,
+        screen.height || innerHeight
+      );
 
-  if (!isMobile) return;
+      const touch =
+        matchMedia("(pointer: coarse)").matches ||
+        (navigator.maxTouchPoints || 0) > 0;
 
-  function viewportMeta() {
-    var meta = document.querySelector('meta[name="viewport"]');
-
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "viewport";
-      document.head.appendChild(meta);
+      return minSide <= 900 && touch;
+    } catch {
+      return false;
     }
+  };
 
-    return meta;
-  }
+  const enableDesktopViewport = () => {
+    if (viewport) {
+      viewport.setAttribute(
+        "content",
+        "width=1024, initial-scale=1, viewport-fit=cover"
+      );
+    }
+  };
 
-  function enableDesktop() {
-    viewportMeta().setAttribute("content", DESKTOP_VIEWPORT);
-  }
-
-  function restoreMobile() {
-    viewportMeta().setAttribute("content", MOBILE_VIEWPORT);
-  }
-
-  var enabled = false;
-
+  // انتقال انتخاب قدیمی به ذخیره‌سازی دائمی
   try {
-    enabled = sessionStorage.getItem(KEY) === "1";
-  } catch (e) {}
+    if (
+      sessionStorage.getItem("leon_desktop_mobile_enabled") === "1"
+    ) {
+      localStorage.setItem(STORAGE_KEY, "1");
+    }
+  } catch {}
 
-  if (enabled) {
-    enableDesktop();
-    return;
+  // فعال‌سازی خودکار در بازدیدهای بعدی
+  if (isMobile()) {
+    let enabled = false;
+
+    try {
+      enabled = localStorage.getItem(STORAGE_KEY) === "1";
+    } catch {}
+
+    if (enabled) {
+      enableDesktopViewport();
+    } else {
+      // اولین کلیک واقعی روی هر قسمت سایت
+      document.addEventListener("click", function firstSiteClick(event) {
+        if (!event.isTrusted) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        try {
+          localStorage.setItem(STORAGE_KEY, "1");
+        } catch {
+          console.warn("LEON: ذخیره تنظیمات دسکتاپ ناموفق بود.");
+        }
+
+        enableDesktopViewport();
+        location.reload();
+      }, true);
+    }
   }
 
-  // خنثی کردن تغییر خودکار قبلی در نسخه موبایل
-  restoreMobile();
+  // بررسی نسخه جدید سایت در هر ورود
+  const updateServiceWorker = async () => {
+    if (!("serviceWorker" in navigator)) return;
 
-  function addSwitch() {
-    if (!document.body ||
-        document.getElementById("leon-desktop-switch")) return;
+    if (!/^https?:$/.test(location.protocol)) return;
 
-    var button = document.createElement("button");
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "./sw.js",
+        {
+          scope: "./",
+          updateViaCache: "none"
+        }
+      );
 
-    button.id = "leon-desktop-switch";
-    button.type = "button";
-    button.textContent = "ورود به نسخه دسکتاپ LEON";
+      await registration.update();
+    } catch (error) {
+      console.warn("LEON update check:", error);
+    }
+  };
 
-    Object.assign(button.style, {
-      position: "fixed",
-      left: "50%",
-      bottom: "28px",
-      transform: "translateX(-50%)",
-      zIndex: "2147483647",
-      padding: "14px 22px",
-      border: "1px solid #35dfff",
-      borderRadius: "30px",
-      background: "#062c49",
-      color: "#ffffff",
-      fontSize: "15px",
-      fontWeight: "bold",
-      boxShadow: "0 0 18px #00cfff88",
-      cursor: "pointer",
-      whiteSpace: "nowrap"
-    });
+  window.addEventListener("load", updateServiceWorker, { once: true });
 
-    button.addEventListener("click", function () {
-      button.disabled = true;
-      button.textContent = "در حال فعال‌سازی...";
-
-      try {
-        sessionStorage.setItem(KEY, "1");
-      } catch (e) {}
-
-      enableDesktop();
-
-      setTimeout(function () {
-        window.location.reload();
-      }, 200);
-    });
-
-    document.body.appendChild(button);
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    restoreMobile();
-    addSwitch();
+  // بررسی دوباره هنگام بازگشت به صفحه
+  window.addEventListener("pageshow", () => {
+    if (document.visibilityState === "visible") {
+      updateServiceWorker();
+    }
   });
-
-  if (document.readyState !== "loading") {
-    restoreMobile();
-    addSwitch();
-  }
 })();

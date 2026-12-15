@@ -4,22 +4,6 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<script>
-/* LEON: force desktop layout on phones, while leaving desktop browsers unchanged. */
-(function () {
-  try {
-    var smallTouchScreen =
-      Math.min(window.screen.width || window.innerWidth, window.screen.height || window.innerHeight) <= 900 &&
-      (window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0);
-    if (smallTouchScreen) {
-      var viewport = document.querySelector('meta[name="viewport"]');
-      if (viewport) viewport.setAttribute('content', 'width=1024, viewport-fit=cover');
-    }
-  } catch (e) {
-    /* Keep the normal responsive layout if viewport detection is unavailable. */
-  }
-})();
-</script>
 <meta name="theme-color" content="#031b2b">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
@@ -2480,28 +2464,7 @@ img{max-width:100%;height:auto}
 }
 </style>
 
-<!-- LEON_DESKTOP_MOBILE_MODE -->
-<script>
-(function () {
-  try {
-    var smallTouchScreen =
-      Math.min(
-        window.screen.width || window.innerWidth,
-        window.screen.height || window.innerHeight
-      ) <= 900 &&
-      (window.matchMedia('(pointer: coarse)').matches ||
-       (navigator.maxTouchPoints || 0) > 0);
-
-    if (smallTouchScreen) {
-      var viewport = document.querySelector('meta[name="viewport"]');
-      if (viewport) {
-        viewport.setAttribute('content', 'width=1024, viewport-fit=cover');
-      }
-    }
-  } catch (e) {}
-})();
-</script>
-<script src="./leon-mobile-desktop.js"></script>
+<script defer src="./leon-mobile-desktop.js?v=20261215-105810"></script>
 </head>
 
 <body>
