@@ -1,0 +1,14 @@
+این تگ‌ها را داخل <head> فایل index.html قرار بده.
+تگ description فعلی را با description زیر جایگزین کن و canonical را اضافه کن.
+عنوان فعلی سایت را می‌توانی نگه داری.
+
+<meta name="description" content="وب‌سایت رسمی LEON، جامعه بازیکنان Minecraft Bedrock؛ آشنایی با اعضا، معرفی کلن، گالری، اخبار و راه‌های ارتباطی.">
+<link rel="canonical" href="https://arzda-mc.github.io/Leon/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LEON | کلن لئون">
+<meta property="og:description" content="وب‌سایت رسمی LEON، جامعه بازیکنان Minecraft Bedrock.">
+<meta property="og:url" content="https://arzda-mc.github.io/Leon/">
+<meta name="twitter:card" content="summary">
+
+نکته مهم:
+چون سایت روی آدرس پروژه‌ای GitHub Pages است، robots.txt داخل پوشه Leon فایل robots اصلی دامنه arzda-mc.github.io محسوب نمی‌شود. فعلاً robots.txt نساز و به ریشه دامنه دست نزن.
