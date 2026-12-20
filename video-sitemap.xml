@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://arzda-mc.github.io/Leon/video.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://arzda-mc.github.io/Leon/Video1-thumbnail.jpg</video:thumbnail_loc>
+      <video:title>ویدئوی Minecraft Bedrock از سرور RoyalLand | LEON</video:title>
+      <video:description>ویدئوی کوتاه گیم‌پلی Minecraft Bedrock از سرور RoyalLand در وب‌سایت رسمی کلن LEON.</video:description>
+      <video:content_loc>https://arzda-mc.github.io/Leon/Video1.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+    </video:video>
+  </url>
+</urlset>

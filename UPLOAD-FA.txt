@@ -1,0 +1,8 @@
+LEON Pedro Theme Update
+
+Upload/replace these two paths in the ROOT of the GitHub repository:
+1) index.html (replace the existing file)
+2) assets/pedro-theme.webp (add this file; keep it inside assets/)
+
+Then commit the changes. No other site files need to be replaced.
+The update changes only Pedro's member card theme and keeps the existing avatar and member information.

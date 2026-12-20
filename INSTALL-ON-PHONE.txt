@@ -1,0 +1,8 @@
+نصب از طریق گوشی:
+1) وارد مخزن https://github.com/Arzda-mc/Leon شو و وارد حساب مالک مخزن شو.
+2) Add file > Upload files را بزن.
+3) sitemap.xml را در ریشه مخزن (کنار index.html) آپلود و Commit changes کن.
+4) برای تگ‌های SEO، index.html را باز کن، آیکون مداد (Edit) را بزن و تگ‌های داخل SEO-HEAD-SNIPPET.txt را داخل <head> قرار بده.
+5) بعد از انتشار، آدرس https://arzda-mc.github.io/Leon/sitemap.xml را در Google Search Console در بخش Sitemaps ثبت کن.
+
+این بسته به‌تنهایی چیزی را در GitHub منتشر نمی‌کند؛ برای Commit باید مالک مخزن با حساب خودش وارد شود.
