@@ -1694,7 +1694,7 @@ button:hover,.btn:hover,a.button:hover {
 /* Older graphics hardware: translucent cards with a tiny blur. */
 .member{-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important}
 @media(max-width:768px){.member{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
-.arzda{position:relative!important;overflow:hidden!important}
+.arzda{position:relative!important;overflow:visible!important}
 .leon-mermaid-flyby{position:absolute;left:0;right:0;bottom:12px;height:126px;overflow:hidden;pointer-events:none;z-index:5;opacity:0}
 .leon-mermaid-flyby img{position:absolute;left:-145px;bottom:0;width:130px;height:auto;max-width:none;display:block;object-fit:contain}
 .leon-mermaid-flyby.is-swimming{opacity:1}
@@ -2131,7 +2131,7 @@ body::after {
 }
 
 /* Missing decorative Mermaid asset should not leave a broken-image icon. */
-.leon-mermaid-flyby{display:none !important}
+.leon-mermaid-flyby{display:block !important}
 /* Lower GPU use on phones and weak devices; no blur filters on profile cards. */
 .member,.glass,.gallery-card,nav{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 #leon-bubble-layer{z-index:20}
@@ -2605,6 +2605,53 @@ nav,
 </style>
 
 
+
+<style id="leon-animation-unblock-v1">
+/* LEON animation recovery: restore decorative layers hidden by older CSS. */
+.hero::before,
+.arzda::before,
+.arzda::after,
+.member::before,
+body::after {
+  content: "" !important;
+  display: block !important;
+}
+/* Keep the creator aura visible without clipping the animation stage. */
+.member.arzda .leonfx-stage {
+  contain: layout !important;
+  overflow: visible !important;
+}
+.member.arzda .leonfx-loop {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  animation-play-state: running !important;
+}
+.leon-mermaid-flyby {
+  display: block !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+}
+#leon-bubble-layer,
+#leon-bubble-layer span {
+  visibility: visible !important;
+  animation-play-state: running !important;
+}
+/* Restore CSS animations if an earlier optimization rule disabled them. */
+.logo, .clan-logo, .member-avatar, .arzda h2, .arzda .rank,
+.purple-dots i, body::before, body::after, .hero::before,
+.arzda::before, .arzda::after, .member::before {
+  animation-play-state: running !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo, .clan-logo, .member-avatar, .arzda h2, .arzda .rank,
+  .purple-dots i, body::before, body::after, .hero::before,
+  .arzda::before, .arzda::after, .member::before {
+    animation-duration: revert !important;
+    animation-iteration-count: revert !important;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -4127,7 +4174,7 @@ init();setMode("paint");
 .member .member-avatar{object-fit:cover}
 .member.adaptive-profile{min-width:0;max-width:100%}
 .member.arzda .leonfx-loop{object-fit:cover;}
-.member.arzda .leonfx-stage{contain:layout paint}
+.member.arzda .leonfx-stage{contain:layout;overflow:visible}
 @media(max-width:700px){
   .members{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
   .member{min-width:0!important;padding:14px 10px!important}
@@ -4273,6 +4320,7 @@ init();setMode("paint");
 
 
 </style>
+<script defer src="./leon-animation-unblocker.js?v=20261223-2"></script>
 </body>
 </html>
 
