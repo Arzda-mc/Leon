@@ -1087,7 +1087,7 @@ footer span{
 .gallery-card img,.gallery-card video{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:rgba(0,0,0,.25)}
 .gallery-card figcaption{padding:10px 12px;text-align:center;color:#d7ffff;font-size:14px}
 .gallery-status{grid-column:1/-1;text-align:center;color:#ccc;padding:24px 12px}
-@media(prefers-reduced-motion:reduce){.gallery-card,.gallery-tab{transition:none}}
+
 
 @media(max-width:600px){
 
@@ -1182,17 +1182,7 @@ footer span{
    کاهش انیمیشن
 ========================= */
 
-@media(prefers-reduced-motion:reduce){
 
-    *,
-    *::before,
-    *::after{
-        animation-duration:.01ms !important;
-        animation-iteration-count:1 !important;
-        scroll-behavior:auto !important;
-    }
-
-}
 
 
 
@@ -1291,10 +1281,7 @@ nav a:hover{color:var(--leon-cyan)!important;text-shadow:0 0 13px rgba(69,246,25
   .hero::before{width:88vw;height:88vw;top:10%}
   .glass,.member,.gallery-card{backdrop-filter:blur(8px)}
 }
-@media(prefers-reduced-motion:reduce){
-  .logo{animation:none}
-  .clan-logo,.btn,.member,.member-avatar,.gallery-card,nav a{transition:none!important}
-}
+
 
 
 
@@ -1318,11 +1305,9 @@ body::before{filter:blur(34px)!important;}
   }
   .clan-logo{filter:drop-shadow(0 0 8px rgba(69,246,255,.28))!important;}
   .member:hover,.gallery-card:hover,.btn:hover{transform:none!important;}
-  .logo{animation:none!important;}
+  .logo{}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
-}
+
 
 
 /* ===== LEON SKIN STUDIO: SCREENSHOT-INSPIRED WORKSPACE ===== */
@@ -1537,7 +1522,7 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
 .arzda h2{text-shadow:0 0 10px rgba(192,132,252,.9),0 0 24px rgba(139,92,246,.55)!important;}
 .arzda .rank{border:1px solid rgba(216,180,254,.48);box-shadow:0 0 16px rgba(168,85,247,.25);}
 @keyframes leonArzdaOrbit{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.arzda::before{animation:none}}
+
 
 /* ===== ARZDA CRIMSON ARCANE PROFILE: lightweight edition ===== */
 .arzda{
@@ -1588,9 +1573,7 @@ nav a{flex:0 0 auto;min-height:34px;display:flex;align-items:center}
   .arzda .member-avatar{animation-duration:5s!important}
   .arzda::after{animation-duration:5s}
 }
-@media(prefers-reduced-motion:reduce){
-  .arzda::before,.arzda::after,.arzda .member-avatar{animation:none!important}
-}
+
 </style>
 
 <style id="leon-ocean-theme">
@@ -1696,10 +1679,7 @@ button:hover,.btn:hover,a.button:hover {
     box-shadow:0 0 16px rgba(30,200,220,.16);
 }
 
-@media(prefers-reduced-motion:reduce) {
-    body::before,body::after {animation:none !important;}
-    .member,button,.btn {transition:none !important;}
-}
+
 
 /* LEON DEEP OCEAN + MERMAID FLYBY */
 .space{opacity:.08!important}
@@ -1721,7 +1701,7 @@ button:hover,.btn:hover,a.button:hover {
 .leon-mermaid-flyby.is-swimming img{animation:leonMermaidSwim 5.8s cubic-bezier(.35,.02,.58,.98) both}
 @keyframes leonMermaidSwim{0%{transform:translate3d(0,12px,0) rotate(-7deg)}22%{transform:translate3d(calc(var(--mermaid-distance)*.22),-5px,0) rotate(2deg)}52%{transform:translate3d(calc(var(--mermaid-distance)*.52),-15px,0) rotate(-2deg)}78%{transform:translate3d(calc(var(--mermaid-distance)*.78),-2px,0) rotate(4deg)}100%{transform:translate3d(var(--mermaid-distance),10px,0) rotate(7deg)}}
 @media(max-width:600px){.leon-mermaid-flyby{height:104px;bottom:8px}.leon-mermaid-flyby img{width:104px;left:-116px}}
-@media(prefers-reduced-motion:reduce){.leon-ocean-fish,.particles span,.leon-mermaid-flyby{display:none!important}.member{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style>
+</style>
 
 <style id="leon-ocean-theme">
 /* LEON OCEAN THEME: deep sea, bioluminescent blue, lightweight rendering */
@@ -1779,7 +1759,7 @@ nav a:hover{color:var(--ocean-cyan)!important;text-shadow:0 0 9px rgba(72,217,23
   background:linear-gradient(100deg,#fff 0%,#b9f5f5 34%,#48d9ed 68%,#fff 100%)!important;
   -webkit-background-clip:text!important;background-clip:text!important;
   filter:none!important;text-shadow:0 0 16px rgba(72,217,237,.22)!important;
-  animation:none!important;
+  
 }
 .hero h2,.title{
   color:#e8fbff;
@@ -1792,7 +1772,7 @@ nav a:hover{color:var(--ocean-cyan)!important;text-shadow:0 0 9px rgba(72,217,23
 .clan-logo{
   border-color:var(--ocean-cyan)!important;
   box-shadow:0 0 0 4px rgba(72,217,237,.07),0 0 18px rgba(22,139,209,.24)!important;
-  filter:none!important;animation:none!important;transition:transform .18s ease!important;
+  filter:none!important;transition:transform .18s ease!important;
 }
 .btn{
   color:#001724!important;
@@ -1819,7 +1799,7 @@ nav a:hover{color:var(--ocean-cyan)!important;text-shadow:0 0 9px rgba(72,217,23
 .member-avatar{
   border-color:#48d9ed!important;
   box-shadow:0 0 0 4px rgba(72,217,237,.07),0 0 16px rgba(22,139,209,.18)!important;
-  animation:none!important;filter:none!important;
+  filter:none!important;
 }
 .member:hover .member-avatar{box-shadow:0 0 0 4px rgba(72,217,237,.1),0 0 20px rgba(72,217,237,.22)!important}
 .member span,.link{color:#78e8f2!important}
@@ -1828,7 +1808,7 @@ nav a:hover{color:var(--ocean-cyan)!important;text-shadow:0 0 9px rgba(72,217,23
   color:#001724!important;
   background:linear-gradient(110deg,#168bd1,#48d9ed)!important;
   box-shadow:0 4px 12px rgba(22,139,209,.18)!important;
-  animation:none!important;
+  
 }
 /* Arzda's signature card becomes a deep-ocean / arctic-blue feature card. */
 .arzda,.arzda.adaptive-profile{
@@ -1841,7 +1821,7 @@ nav a:hover{color:var(--ocean-cyan)!important;text-shadow:0 0 9px rgba(72,217,23
 }
 .arzda::before{
   background:radial-gradient(circle,#48d9ed, #168bd1 42%,transparent 72%)!important;
-  opacity:.13!important;filter:none!important;animation:none!important;
+  opacity:.13!important;filter:none!important;
 }
 .arzda::after{
   border-color:rgba(72,217,237,.15)!important;
@@ -1854,13 +1834,13 @@ nav a:hover{color:var(--ocean-cyan)!important;text-shadow:0 0 9px rgba(72,217,23
 .arzda .member-avatar,.arzda.adaptive-profile .member-avatar{
   border-color:#78e8f2!important;
   box-shadow:0 0 0 5px rgba(72,217,237,.08),0 0 18px rgba(22,139,209,.28)!important;
-  animation:none!important;filter:none!important;
+  filter:none!important;
 }
 .arzda h2,.arzda.adaptive-profile h2{
   color:#d9fbff!important;
   background:none!important;-webkit-text-fill-color:#d9fbff!important;
   text-shadow:0 0 12px rgba(72,217,237,.28)!important;
-  filter:none!important;animation:none!important;
+  filter:none!important;
 }
 .arzda h2::after{display:none!important}
 .arzda span,.arzda.adaptive-profile span{color:#8debf2!important;text-shadow:none!important}
@@ -1870,11 +1850,11 @@ nav a:hover{color:var(--ocean-cyan)!important;text-shadow:0 0 9px rgba(72,217,23
   background:linear-gradient(110deg,#0879b9,#48d9ed)!important;
   border:1px solid rgba(185,245,245,.42)!important;
   box-shadow:0 4px 14px rgba(22,139,209,.18)!important;
-  animation:none!important;
+  
 }
 .arzda .purple-dots i{
   background:#8debf2!important;box-shadow:0 0 5px rgba(72,217,237,.4)!important;
-  animation:none!important;opacity:.45!important;
+  opacity:.45!important;
 }
 .gallery-tab{
   color:#e9fbff!important;background:rgba(5,35,54,.96)!important;
@@ -1937,7 +1917,7 @@ footer{border-color:rgba(72,217,237,.14)!important}
 }
 .logo,.arzda h2,.arzda .rank,.arzda .member-avatar,.arzda::before,
 .clan-logo,.member-avatar,.purple-dots i,.leon-mermaid-flyby{
-  animation:none!important;
+  
 }
 body::before,.member::before,.arzda::before{filter:none!important}
 .glass,.member,.gallery-card,nav,.btn,.leon-editor,.skin3d-stage{
@@ -1953,9 +1933,7 @@ body::before,.member::before,.arzda::before{filter:none!important}
   .glass,.member,.gallery-card,nav,.btn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   .member:hover,.gallery-card:hover,.btn:hover,.clan-logo:hover{transform:none!important}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+
 </style>
 
 
@@ -2005,7 +1983,7 @@ nav, .glass, .member, .gallery-card, .leon-editor, .skin3d-stage {
 body::after {
   content: none !important;
   display: none !important;
-  animation: none !important;
+  
 }
 
 /* حباب‌های ریز شفاف که از جلوی محتوای سایت عبور می‌کنند */
@@ -2065,9 +2043,7 @@ body::after {
 @media (max-width: 600px) {
   #leon-bubble-layer span:nth-child(n+13) { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #leon-bubble-layer { display: none !important; }
-}
+
 </style>
 
 
@@ -2153,9 +2129,7 @@ body::after {
   .member.arzda.adaptive-profile{box-shadow:0 0 16px rgba(255,35,80,.20) !important}
   .member.arzda.adaptive-profile .member-avatar{animation-duration:5.2s !important}
 }
-@media(prefers-reduced-motion:reduce){
-  .member.arzda.adaptive-profile::after,.member.arzda.adaptive-profile .member-avatar{animation:none !important}
-}
+
 /* Missing decorative Mermaid asset should not leave a broken-image icon. */
 .leon-mermaid-flyby{display:none !important}
 /* Lower GPU use on phones and weak devices; no blur filters on profile cards. */
@@ -2218,7 +2192,7 @@ body::after {
  .member.arzda.adaptive-profile .member-avatar{width:136px!important;height:136px!important}
  .member.arzda.adaptive-profile::before{filter:blur(11px)!important}
 }
-@media(prefers-reduced-motion:reduce){.member.arzda.adaptive-profile::before,.member.arzda.adaptive-profile::after,.arzda-avatar-aura,.member.arzda.adaptive-profile .member-avatar{animation:none!important}}
+
 /* Low-bandwidth image delivery: browser-native lazy loading and async decode remain enabled. */
 img{max-width:100%;height:auto}
 </style>
@@ -2291,7 +2265,7 @@ img{max-width:100%;height:auto}
  nav{gap:9px!important}
  nav a{font-size:10px!important}
 }
-@media(prefers-reduced-motion:reduce){.member,.member-avatar{animation:none!important;transition:none!important}}
+
 </style>
     <link rel="stylesheet" href="assets/css/leon-profile-fx.css">
 
@@ -2395,10 +2369,7 @@ img{max-width:100%;height:auto}
   .member.pedro .pedro-avatar-wrap {width:148px;height:148px}
   .member.pedro .pedro-avatar-wrap .member-avatar {width:126px!important;height:126px!important}
 }
-@media(prefers-reduced-motion:reduce) {
-  .member.adaptive-profile:not(.arzda) .member-avatar,
-  .member.pedro .pedro-avatar-wrap > i {animation:none!important}
-}
+
 </style>
 
 
@@ -2468,12 +2439,7 @@ img{max-width:100%;height:auto}
   0%,100%{filter:drop-shadow(0 0 3px rgba(var(--profile-accent),.28))}
   50%{filter:drop-shadow(0 0 10px rgba(var(--profile-accent),.8))}
 }
-@media(prefers-reduced-motion:reduce){
-  .members > .member.adaptive-profile::after,
-  .members > .member.adaptive-profile .member-avatar{
-    animation:none!important;
-  }
-}
+
 </style>
 
 <script defer src="./leon-mobile-desktop.js?v=20261215-105810"></script>
@@ -2530,54 +2496,6 @@ nav,
 </style>
 <!-- END LEON_GLOBAL_OCEAN_BACKGROUND_V2 -->
 
-<style id="leon-pedro-theme">
-.member.pedro {
- --profile-accent:145,65,255!important;
- --profile-hex:#9141ff!important;
- isolation:isolate;
- border-color:#9141ff!important;
- background:
- radial-gradient(ellipse at 50% 0%,rgba(145,65,255,.25),transparent 58%),
- linear-gradient(145deg,#10091f,#090713 65%,#210c25)!important;
- box-shadow:0 0 20px rgba(145,65,255,.28),
- 0 0 38px rgba(190,35,90,.18),
- inset 0 0 28px rgba(145,65,255,.12)!important;
-}
-.member.pedro::after {
- border-color:rgba(190,65,150,.5)!important;
- box-shadow:inset 0 0 24px rgba(145,65,255,.13),
- 0 0 22px rgba(145,65,255,.2)!important;
-}
-.member.pedro .pedro-avatar-wrap > i {
- border-color:#b58aff!important;
- box-shadow:0 0 0 5px rgba(145,65,255,.15),
- 0 0 24px rgba(145,65,255,.55),
- inset 0 0 18px rgba(190,35,90,.2)!important;
-}
-.member.pedro .pedro-avatar-wrap > i::before,
-.member.pedro .pedro-avatar-wrap > i::after {
- background:#e7caff!important;
- box-shadow:0 0 10px #9141ff,0 0 20px #c13c9c!important;
-}
-.member.pedro .pedro-avatar-wrap .member-avatar {
- border-color:#b58aff!important;
- box-shadow:0 0 0 5px rgba(145,65,255,.18),
- 0 0 24px rgba(145,65,255,.7),
- 0 0 42px rgba(190,35,90,.3)!important;
-}
-.member.pedro h2 {
- color:#eadcff!important;
- text-shadow:0 0 12px rgba(145,65,255,.9),
- 0 0 25px rgba(190,35,90,.55)!important;
-}
-.member.pedro span {color:#c7a5ff!important}
-.member.pedro .rank {
- background:linear-gradient(110deg,#32105c,#702caa,#a34a8c)!important;
- border-color:rgba(190,145,255,.6)!important;
- box-shadow:0 0 18px rgba(145,65,255,.35)!important;
-}
-</style>
-=======
 <meta name="google-site-verification" content="s8WnOxEfa6nxM92S3nSk4684MarYhs_UWsWlA7GdPnY" />
 
 <script type="application/ld+json">
@@ -2683,10 +2601,9 @@ nav,
   color: rgba(244, 235, 237, .88) !important;
   text-shadow: 0 1px 5px rgba(0,0,0,.85);
 }
-@media (prefers-reduced-motion: reduce) {
-  .member.pedro .pedro-avatar-wrap > i { animation: none !important; }
-}
+
 </style>
+
 
 </head>
 
@@ -3300,9 +3217,9 @@ nav,
 
     ساخته شده توسط:
 
-    <span>
+    <a class="link" href="https://arzda-mc.github.io/Info-Arzda/" target="_blank" rel="noopener noreferrer">
         @Arzda_1
-    </span>
+    </a>
 
     <br><br>
 
@@ -4209,7 +4126,7 @@ init();setMode("paint");
 .leon-calendar-note{margin-top:16px;text-align:center;color:#8fa4c5;font-size:12px}
 .member .member-avatar{object-fit:cover}
 .member.adaptive-profile{min-width:0;max-width:100%}
-.member.arzda .leonfx-loop{object-fit:cover;animation:none!important}
+.member.arzda .leonfx-loop{object-fit:cover;}
 .member.arzda .leonfx-stage{contain:layout paint}
 @media(max-width:700px){
   .members{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
@@ -4225,9 +4142,7 @@ init();setMode("paint");
   .leon-calendar-controls{gap:6px}
   .leon-calendar-controls strong{min-width:130px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+
 
 </style>
 
@@ -4355,11 +4270,7 @@ init();setMode("paint");
   pointer-events:none;animation:leonCardPulse 3.8s ease-in-out infinite alternate
 }
 @keyframes leonCardPulse{from{opacity:.42;transform:scale(.992)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){
- .member.adaptive-profile .profile-orbit .orbit-ring,
- .member.adaptive-profile .profile-orbit .orbit-spark,
- .member.adaptive-profile:after{animation:none!important}
-}
+
 
 </style>
 </body>
