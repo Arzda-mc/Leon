@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">LEON animated profile emblem</title>
+<defs>
+ <radialGradient id="a"><stop stop-color="#ff345f" stop-opacity=".42"/><stop offset="1" stop-color="#ff345f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff718c"/><stop offset="1" stop-color="#a40029"/></linearGradient>
+ <filter id="g"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<circle cx="128" cy="128" r="105" fill="url(#a)"/>
+<circle cx="128" cy="128" r="83" fill="none" stroke="#e11d48" stroke-width="2" opacity=".8" stroke-dasharray="18 9">
+ <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="18s" repeatCount="indefinite"/>
+</circle>
+<circle cx="128" cy="128" r="70" fill="none" stroke="#ff6b87" stroke-width="1" opacity=".55">
+ <animate attributeName="r" values="66;74;66" dur="3.5s" repeatCount="indefinite"/>
+ <animate attributeName="opacity" values=".25;.8;.25" dur="3.5s" repeatCount="indefinite"/>
+</circle>
+<path d="M128 54 145 94 188 98 156 127 165 170 128 148 91 170 100 127 68 98 111 94Z" fill="url(#r)" opacity=".88" filter="url(#g)"/>
+<path d="M128 63 143 101 184 104 153 131 162 169 128 148 94 169 103 131 72 104 113 101Z" fill="none" stroke="#ffb1c0" stroke-width="2"/>
+<circle cx="128" cy="128" r="5" fill="#fff"/>
+<g fill="#ffb1c0">
+ <circle cx="48" cy="92" r="2"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></circle>
+ <circle cx="202" cy="153" r="2.5"><animate attributeName="opacity" values="1;.2;1" dur="2.8s" repeatCount="indefinite"/></circle>
+ <circle cx="83" cy="205" r="1.8"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></circle>
+ <circle cx="177" cy="54" r="1.8"><animate attributeName="opacity" values="1;.2;1" dur="3s" repeatCount="indefinite"/></circle>
+</g>
+</svg>

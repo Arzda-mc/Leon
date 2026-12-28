@@ -1,0 +1,16 @@
+/* LEON profile FX | standalone, opt-in styles */
+.leonfx-card{position:relative;isolation:isolate}
+.leonfx-stage{position:absolute;inset:50% auto auto 50%;width:clamp(150px,110%,256px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0;overflow:visible}
+.leonfx-halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(225,29,72,.25),rgba(225,29,72,0) 68%);filter:blur(8px);animation:leonfx-pulse 3.2s ease-in-out infinite}
+.leonfx-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.92}
+.leonfx-butterfly{position:absolute;width:18%;height:auto;opacity:.85;animation:leonfx-float 5s ease-in-out infinite}
+.leonfx-butterfly.b1{top:12%;right:5%}.leonfx-butterfly.b2{bottom:14%;left:3%;animation-delay:-2.3s}
+.leonfx-feather{position:absolute;width:15%;height:auto;top:24%;left:1%;animation:leonfx-drift 6s ease-in-out infinite}
+.leonfx-sparks{position:absolute;inset:0}
+.leonfx-sparks i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ff9caf;box-shadow:0 0 10px #ff315f;animation:leonfx-twinkle 2.2s ease-in-out infinite}
+.leonfx-sparks i:nth-child(1){top:18%;left:22%}.leonfx-sparks i:nth-child(2){top:70%;right:17%;animation-delay:-.7s}.leonfx-sparks i:nth-child(3){bottom:13%;left:38%;animation-delay:-1.3s}.leonfx-sparks i:nth-child(4){top:42%;right:4%;animation-delay:-1.8s}
+@keyframes leonfx-pulse{50%{transform:scale(1.09);opacity:.65}}
+@keyframes leonfx-float{50%{transform:translateY(-9px) rotate(8deg)}}
+@keyframes leonfx-drift{50%{transform:translate(5px,-8px) rotate(14deg)}}
+@keyframes leonfx-twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){.leonfx-stage *,.leonfx-stage{animation:none!important;transition:none!important}}
